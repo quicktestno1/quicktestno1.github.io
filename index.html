@@ -715,7 +715,7 @@ var down=finiteOrNull(run.down),up=finiteOrNull(run.up),ping=finiteOrNull(run.pi
 var grades={game:gradeGame(ping,jitter),stream:gradeStream(down),meet:gradeMeet(up,ping),file:gradeFile(down,up)};
 grades.overall=overallGrade(grades);
 function arr(a,max){return (a||[]).filter(isN).slice(0,max||40).map(function(v){return rd(Math.max(0,v),1);});}
-return{id:mkId(),ts:isN(ts)?ts:Date.now(),mode:run.mode==='demo'?'demo':'real',down:down,up:up,ping:ping,jitter:jitter,bb:bb,grades:grades,d:arr(run.dSamp),u:arr(run.uSamp),p:arr(run.pings)};
+return{id:mkId(),ts:isN(ts)?ts:Date.now(),mode:run.mode==='demo'?'demo':'real',down:down,up:up,ping:ping,jitter:jitter,bb:bb,bbloat:bb,grades:grades,d:arr(run.dSamp),u:arr(run.uSamp),p:arr(run.pings)};
 }
 function sanG(g){if(!g||typeof g!=='object')return{g:'—',v:ND.v};return{g:typeof g.g==='string'?g.g:'—',v:typeof g.v==='string'?g.v:'—'};}
 function sanEntry(e){
@@ -724,7 +724,7 @@ var ts=isN(e.ts)?e.ts:Date.now();
 var gs=(e.grades&&typeof e.grades==='object')?{game:sanG(e.grades.game),stream:sanG(e.grades.stream),meet:sanG(e.grades.meet),file:sanG(e.grades.file),overall:typeof e.grades.overall==='string'?e.grades.overall:'—'}:{game:sanG(null),stream:sanG(null),meet:sanG(null),file:sanG(null),overall:'—'};
 function nArr(a){return Array.isArray(a)?a.filter(isN).slice(0,40).map(function(v){return rd(v,1);}):[];}
 var o={id:typeof e.id==='string'&&e.id?e.id:(ts.toString(36)+'-'+Math.random().toString(36).slice(2,7)),ts:ts,mode:e.mode==='demo'?'demo':'real',
-down:finiteOrNull(e.down),up:finiteOrNull(e.up),ping:finiteOrNull(e.ping),jitter:finiteOrNull(e.jitter),bb:finiteOrNull(e.bb),grades:gs,d:nArr(e.d),u:nArr(e.u),p:nArr(e.p)};
+down:finiteOrNull(e.down),up:finiteOrNull(e.up),ping:finiteOrNull(e.ping),jitter:finiteOrNull(e.jitter),bb:finiteOrNull(e.bb),bbloat:finiteOrNull(e.bbloat!=null?e.bbloat:e.bb),grades:gs,d:nArr(e.d),u:nArr(e.u),p:nArr(e.p)};
 if(e.delta&&typeof e.delta==='object'){var d={};['down','up','ping','jitter'].forEach(function(k){var x=e.delta[k];d[k]=x&&typeof x==='object'?{text:typeof x.text==='string'?x.text:'—',tone:x.tone==='good'||x.tone==='bad'?x.tone:'quiet',hasPrev:!!x.hasPrev}:{text:'첫 측정',tone:'quiet',hasPrev:false};});o.delta=d;}
 return o;
 }
