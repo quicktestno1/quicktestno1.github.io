@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>소개 — QuickTestNo1</title>
+<meta name="description" content="QuickTestNo1 사이트 소개, Cloudflare 기준 측정 방식과 오차 안내, 개인정보 처리, 문의 안내.">
+<link rel="canonical" href="https://quicktestno1.github.io/about.html">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="소개 — QuickTestNo1">
+<meta property="og:description" content="QuickTestNo1 사이트 소개, Cloudflare 기준 측정 방식과 오차 안내, 개인정보 처리, 문의 안내.">
+<meta property="og:url" content="https://quicktestno1.github.io/about.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script>
+(function(){try{var t=localStorage.getItem('netdiag.theme.v1');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF; --r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:var(--accent-text)}
+.wrap{max-width:780px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 16px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-.02em;padding:6px 2px}
+.brand:hover{color:var(--accent-text)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:13px}
+.topbar nav a{color:var(--quiet);text-decoration:none;padding:6px 9px;border-radius:9px;display:inline-flex;align-items:center;min-height:34px}
+.topbar nav a:hover{background:var(--fill);color:var(--text)}
+.topbar nav a[aria-current="page"]{color:var(--accent-text);background:var(--accent-soft);font-weight:700}
+.brand:focus-visible,.topbar nav a:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--quiet);margin:0 0 14px;font-size:14.5px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:28px 0 8px;padding-top:4px}
+h2:first-of-type{margin-top:16px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--quiet);font-weight:700;font-size:12.5px;background:var(--fill)}
+td b{font-weight:700}
+.note{font-size:12.5px;color:var(--quiet);line-height:1.6}
+.callout{background:var(--accent-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+.callout b{font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:6px}
+.cta-row{margin:16px 0 4px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--key);color:var(--on-key);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 15px;font-size:14px}
+.cta:hover{opacity:.9}
+bt, .fine{font-size:12px;color:var(--faint)}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+@media (max-width:480px){
+h1{font-size:21px}
+main.doc{padding:16px 14px 12px}
+body{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="./">QuickTestNo1</a>
+<nav aria-label="사이트 메뉴">
+<a href="./">측정</a>
+<a href="guide.html">가이드</a>
+<a href="about.html" aria-current="page">소개</a>
+<a href="privacy.html">개인정보처리방침</a>
+</nav>
+</header>
+<main class="doc">
+<h1>QuickTestNo1 소개</h1>
+<p class="lead">QuickTestNo1은 인터넷이 “얼마나 빠른지”뿐 아니라 “왜 느린지”를 함께 보여 주는 무료 인터넷 속도 측정 &amp; 원인 진단 도구입니다.</p>
+
+<h2>무엇을 해 주나요?</h2>
+<ul>
+<li><b>실측</b> — 다운로드·업로드 속도, 핑, 지터, 버퍼블로트를 브라우저에서 바로 측정합니다.</li>
+<li><b>기준 비교</b> — 선택한 요금제(100M · 500M · 1G · 2.5G)를 기준으로 목표 달성률과 항목별 등급을 보여 줍니다.</li>
+<li><b>원인 분석</b> — 핵심 요약, 용도별 체감 등급(게임 · 4K 스트리밍 · 화상회의 · 대용량 파일), 변화 요인 분석으로 어디가 병목인지 짚어 줍니다.</li>
+<li><b>기록</b> — 측정 기록은 내 브라우저에만 저장되어 이전 측정과 비교할 수 있습니다.</li>
+</ul>
+
+<h2>측정 방식</h2>
+<p>측정은 <b>Cloudflare의 공개 측정 엔드포인트(speed.cloudflare.com)</b>를 브라우저에서 직접 호출하는 방식입니다. 별도 앱 설치가 필요 없고, 측정 버튼을 누르면 다음 순서로 진행됩니다.</p>
+<ol>
+<li><b>핑 · 지터</b> — 작은 요청을 여러 번 보내 왕복 시간과 그 변동폭을 계산합니다.</li>
+<li><b>다운로드</b> — 가벼운 크기부터 점점 큰 데이터를 받아 실시간 속도와 평균을 계산합니다.</li>
+<li><b>업로드</b> — 같은 방식으로 데이터를 보내며 업로드 속도를 측정합니다.</li>
+<li><b>버퍼블로트</b> — 부하가 걸린 상태에서 다시 핑을 재어 유휴 핑과의 차이를 계산합니다.</li>
+</ol>
+<h3>오차와 한계 안내</h3>
+<ul>
+<li>측정값은 <b>글로벌 CDN 기준</b>입니다. 국내에 서버를 둔 측정 서비스보다 낮게 나올 수 있으며, 해외망 경로와 시간대에 따라 달라집니다.</li>
+<li>Wi‑Fi 환경, 공유기·기기 규격, 브라우저·CPU 성능에 따라 결과가 달라집니다.</li>
+<li>결과는 <b>참고용</b>이며, 통신사 품질 보증이나 법적 분쟁의 근거로 사용할 수 없습니다.</li>
+<li>네트워크가 차단된 환경에서는 측정이 실패할 수 있으며, 이때는 오류 내용을 안내합니다. 「데모 미리보기」는 실제 측정값이 아닌 시뮬레이션입니다.</li>
+</ul>
+
+<h2>개인정보와 데이터</h2>
+<p>QuickTestNo1은 회원가입이 없고, 측정 기록을 서버로 보내지 않습니다. 기록·설정은 사용 중인 기기의 브라우저(<code>localStorage</code>)에만 저장됩니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 참고하세요.</p>
+
+<h2 id="contact">문의</h2>
+<p>오류 제보, 기능 제안, 제휴 문의는 준비 중인 문의 창구로 받을 예정입니다. 공개 이메일 주소가 마련되면 이 페이지에 안내하겠습니다.</p>
+<p class="note">이 페이지는 QuickTestNo1 운영자가 직접 작성·관리합니다.</p>
+<div class="cta-row"><a class="cta" href="./">← QuickTestNo1에서 바로 측정하기</a></div>
+
+</main>
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="바닥글 메뉴">
+<a href="./">측정</a>
+<a href="guide.html">가이드</a>
+<a href="about.html">소개</a>
+<a href="privacy.html">개인정보처리방침</a>
+<a href="about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+</body>
+</html>

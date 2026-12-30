@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QuickTestNo1 — 인터넷 속도 &amp; 원인 진단</title>
+<meta name="description" content="QuickTestNo1은 인터넷 다운로드·업로드 속도와 핑·지터·버퍼블로트를 실측해 요금제 기준으로 정상 여부와 원인을 진단하는 무료 초경량 도구입니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quicktestno1.github.io/">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="QuickTestNo1 — 인터넷 속도 &amp; 원인 진단">
+<meta property="og:description" content="다운로드·업로드 속도, 핑·지터·버퍼블로트를 실측하고 요금제 기준으로 원인을 진단해 보세요. 설치 없이 무료.">
+<meta property="og:url" content="https://quicktestno1.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="QuickTestNo1 — 인터넷 속도 &amp; 원인 진단">
+<meta name="twitter:description" content="다운로드·업로드 속도, 핑·지터·버퍼블로트를 실측하고 요금제 기준으로 원인을 진단해 보세요.">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QuickTestNo1","alternateName":"인터넷 속도 & 원인 진단","url":"https://quicktestno1.github.io/","description":"인터넷 다운로드·업로드 속도와 핑·지터·버퍼블로트를 실측해 요금제 기준으로 정상 여부와 원인을 진단하는 무료 초경량 웹 도구","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<script>
+(function(){
+try{
+var t = localStorage.getItem('netdiag.theme.v1');
+if(!t) t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+document.documentElement.setAttribute('data-theme', t);
+}catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--slate:#5D6D84; --slate-soft:#E6EAF1;
+--coral:#B93E36; --coral-soft:#FBE6E3;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF;
+--h0:#F1F3F8; --h1:#E2DEFA; --h2:#C6BDF5; --h3:#9C8CE8; --h4:#5544C4;
+--r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--slate:#9BAEC6; --slate-soft:rgba(155,174,198,.16);
+--coral:#FF9D94; --coral-soft:rgba(255,130,118,.16);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+--h0:#1D212B; --h1:#2C2750; --h2:#3E3375; --h3:#6455C4; --h4:#A797FF;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:13.5px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:"JetBrains Mono",Pretendard,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.glyph{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:inline-block;vertical-align:middle}
+.wrap{max-width:1200px;margin:0 auto;padding:max(10px, env(safe-area-inset-top)) 12px 16px}
+
+/* header */
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.hdr-l{display:flex;align-items:baseline;gap:8px;flex:1 1 190px;min-width:0}
+.hdr h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.hdr .sub{font-size:11.5px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-c{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hdr-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lbl{font-size:11px;color:var(--quiet);font-weight:600;white-space:nowrap}
+.chips{display:inline-flex;background:var(--fill);border-radius:999px;padding:2px;gap:2px;flex-wrap:nowrap}
+.chip{appearance:none;border:0;background:transparent;color:var(--quiet);font-size:12px;font-weight:700;min-height:34px;padding:0 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .14s,color .14s,transform .1s}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip.on{color:#12151A}
+.chips.sm .chip{min-height:32px;padding:0 9px;font-size:11.5px}
+.seg{display:inline-flex;background:var(--fill);border-radius:999px;padding:2px;gap:2px}
+.seg-btn{appearance:none;border:0;background:transparent;color:var(--quiet);font-size:12px;font-weight:700;min-height:34px;padding:0 9px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .14s,color .14s,transform .1s}
+.seg-btn:active{transform:scale(.96)}
+.seg-btn.on{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.10)}
+@media (max-width:760px){
+.hdr-l{flex:1 1 100%}
+.hdr-c{flex:1 1 100%;justify-content:space-between}
+.hdr-r{flex:1 1 100%;justify-content:flex-end}
+}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.left,.right{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (min-width:1024px){
+.layout{grid-template-columns:352px minmax(0,1fr);gap:12px}
+.left{position:sticky;top:10px}
+}
+@media (min-width:1024px) and (max-height:840px){ .left{position:static} }
+.card{background:var(--card);border-radius:var(--r);padding:12px 13px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.card-head h3{margin:0;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.hint{font-size:11px;color:var(--quiet);font-weight:500}
+.note{margin:6px 0 0;font-size:10.5px;line-height:1.5;color:var(--quiet)}
+.tag{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--fill);color:var(--quiet);white-space:nowrap}
+.tag.est{background:var(--coral-soft);color:var(--coral)}
+.tag.real{background:var(--accent-soft);color:var(--accent-text)}
+.tag.demo{background:var(--warn-soft);color:var(--warn)}
+
+/* gauge card */
+.gauge-card{display:flex;flex-direction:column;gap:4px;padding:12px 13px 12px}
+.gc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tag.mode{background:var(--accent-soft);color:var(--accent-text)}
+.tag.mode.demo{background:var(--warn-soft);color:var(--warn)}
+.gauge-wrap{position:relative;width:100%;max-width:272px;margin:0 auto}
+.gauge-wrap svg{display:block;width:100%;height:auto}
+.g-track{fill:none;stroke:var(--fill-2);stroke-width:14;stroke-linecap:round}
+.g-arc{fill:none;stroke:var(--accent);stroke-width:14;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .28s ease-out}
+.gauge-card[data-phase="error"] .g-arc{stroke:var(--coral)}
+.g-tick{font-size:9.5px;fill:var(--faint);font-family:"JetBrains Mono",Pretendard,monospace}
+.gauge-val{position:absolute;left:0;right:0;bottom:12%;text-align:center;pointer-events:none}
+.gauge-num{font-family:"JetBrains Mono",Pretendard,ui-monospace,monospace;font-weight:700;font-size:38px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gauge-unit{font-size:12.5px;font-weight:600;margin-left:3px;color:var(--quiet)}
+.gauge-sub{margin:0;text-align:center;font-size:11.5px;color:var(--quiet);min-height:16px}
+.steps{display:flex;justify-content:center;gap:8px;margin-top:2px}
+.step{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--faint);font-weight:600}
+.step .dot{width:6px;height:6px;border-radius:50%;background:var(--fill-2)}
+.step.done{color:var(--text)} .step.done .dot{background:var(--accent)}
+.step.cur{color:var(--text)} .step.cur .dot{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.step.fail{color:var(--coral)} .step.fail .dot{background:var(--coral)}
+.gc-btns{display:flex;gap:7px;margin-top:6px}
+.btn{appearance:none;border:0;font-weight:700;font-size:13px;border-radius:999px;min-height:42px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;white-space:nowrap;transition:transform .1s,opacity .1s,background .14s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn .glyph{width:15px;height:15px}
+.btn.primary{background:var(--key);color:var(--on-key);flex:1.3}
+:root[data-theme="dark"] .btn.primary{background:var(--accent);color:#12151A}
+.btn.soft{background:var(--fill);color:var(--text);flex:1}
+.btn.sm{min-height:34px;padding:0 11px;font-size:12px}
+.btn.danger{background:var(--coral-soft);color:var(--coral)}
+
+/* banner */
+.banner{background:var(--coral-soft);border-radius:14px;padding:10px 10px 10px 12px;display:flex;gap:8px;align-items:flex-start}
+.banner>.glyph{color:var(--coral);margin-top:1px;flex:none}
+.banner-body{flex:1;min-width:0}
+.banner-title{font-weight:800;font-size:12.5px;line-height:1.35}
+.banner-detail{margin-top:2px;font-size:11.5px;color:var(--quiet);line-height:1.5}
+.banner-actions{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.banner-x{appearance:none;border:0;background:transparent;color:var(--quiet);width:32px;height:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+
+/* live chart & KPI */
+.chart{min-width:0}
+.chart svg{display:block;width:100%;height:auto}
+.live-card{padding:10px 13px 8px}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:var(--card);border-radius:var(--r);padding:10px 12px 9px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;color:var(--quiet);font-weight:600}
+.kpi-val{display:flex;align-items:baseline;gap:3px;min-width:0}
+.kpi-val .n{font-family:"JetBrains Mono",Pretendard,ui-monospace,monospace;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.kpi-val .u{font-size:11px;color:var(--quiet);font-weight:600}
+.kpi-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:24px}
+.kpi-delta{font-size:10.5px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-delta.good{color:var(--good)} .kpi-delta.bad{color:var(--coral)}
+.kpi-mini{flex:none;width:68px;height:24px}
+.plan-card{padding:10px 12px}
+.plan-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12px;color:var(--quiet);font-weight:600}
+.plan-line b{color:var(--text);font-family:"JetBrains Mono",Pretendard,monospace;font-size:13px}
+
+/* right panel: summary */
+.demo-note{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-soft);border-radius:12px;padding:8px 11px;line-height:1.4}
+.demo-note .glyph{width:15px;height:15px}
+.row1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+@media (max-width:760px){.row1{grid-template-columns:minmax(0,1fr)}}
+.sum-card{display:flex;flex-direction:column;gap:6px}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sum-list li{position:relative;padding-left:12px;font-size:12.5px;font-weight:600;line-height:1.45}
+.sum-list li:before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.sum-list li:nth-child(2):before{background:var(--coral)}
+.sum-list li:nth-child(3):before{background:var(--slate)}
+.met-row{display:flex;align-items:center;gap:8px;margin-top:2px;padding-top:7px;border-top:1px solid var(--line)}
+.met-row .m-l{font-size:11.5px;color:var(--quiet);font-weight:600;flex:1}
+.met-row b{font-family:"JetBrains Mono",Pretendard,monospace;font-size:16px}
+.met-dots{display:inline-flex;gap:4px}
+.met-dot{width:11px;height:11px;border-radius:3px;background:var(--accent);display:inline-block}
+.met-dot.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--faint)}
+.sum-why{margin:2px 0 0;font-size:11.5px;color:var(--quiet);line-height:1.5}
+.ach-card .ach-head{display:flex;align-items:baseline;justify-content:space-between}
+.ach-row{display:grid;grid-template-columns:66px minmax(0,1fr) 46px;align-items:center;gap:6px;min-height:26px}
+.ach-lbl{font-size:11px;color:var(--quiet);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ach-track{position:relative;height:12px;border-radius:999px;background:var(--fill);overflow:visible}
+.ach-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--slate);opacity:.55}
+.ach-row.low .ach-fill{background:var(--accent);opacity:1}
+.ach-row.low.under .ach-fill{background:var(--coral);opacity:1}
+.ach-row.low .ach-lbl{color:var(--text)}
+.ach-line{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--faint)}
+.ach-val{font-family:"JetBrains Mono",Pretendard,monospace;font-size:11px;font-weight:700;text-align:right;white-space:nowrap}
+.ach-row.low .ach-val{color:var(--text)}
+.ach-foot{display:flex;justify-content:space-between;font-size:9.5px;color:var(--faint);margin-top:2px}
+
+/* grades */
+.grade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gcard{background:var(--fill);border-radius:var(--r-sm);padding:9px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.gcard-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gcard-title{font-size:12px;font-weight:800;line-height:1.25}
+.gcard-sub{font-size:10px;color:var(--quiet)}
+.grade{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 6px;border-radius:8px;font-family:"JetBrains Mono",Pretendard,monospace;font-weight:800;font-size:13px;flex:none}
+.g-sa{background:var(--good-soft);color:var(--good)}
+.g-b{background:var(--accent-soft);color:var(--accent-text)}
+.g-c{background:var(--warn-soft);color:var(--warn)}
+.g-d{background:var(--coral-soft);color:var(--coral)}
+.g-none{background:var(--fill-2);color:var(--quiet)}
+.g-verdict{font-size:11px;font-weight:600;line-height:1.4;margin:2px 0 0}
+.g-crit{font-size:9.5px;color:var(--quiet);line-height:1.4;margin:0}
+
+/* sections & charts */
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 0}
+.sec-title h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.span2{grid-column:1 / -1}
+.chart-card{display:flex;flex-direction:column}
+.lg{display:flex;gap:9px;flex-wrap:wrap;font-size:10.5px;color:var(--quiet);margin-bottom:4px}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:3px;vertical-align:-1px}
+.lg i.l1{background:var(--accent)} .lg i.l2{background:var(--slate)} .lg i.l3{background:var(--coral)}
+.ln-d{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ln-u{fill:none;stroke:var(--slate);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ln-p{fill:none;stroke:var(--coral);stroke-width:1.6;stroke-dasharray:4 3;stroke-linejoin:round;stroke-linecap:round}
+.dt-d{fill:var(--accent)} .dt-u{fill:var(--slate)} .dt-p{fill:var(--coral)}
+
+/* heatmap */
+.heat{display:grid;grid-template-columns:38px repeat(7,minmax(0,1fr));gap:3px;font-size:10px}
+.heat .hh{text-align:center;color:var(--quiet);font-weight:600;font-size:10px;padding-bottom:2px}
+.heat .hb{display:flex;align-items:center;color:var(--quiet);font-weight:600;font-size:9.5px;white-space:nowrap}
+.hcell{display:flex;align-items:center;justify-content:center;min-height:26px;border-radius:6px;font-family:"JetBrains Mono",Pretendard,monospace;font-size:10px;font-weight:600;color:var(--text);background:var(--h0);}
+.hcell.h1{background:var(--h1);color:var(--text)}
+.hcell.h2{background:var(--h2);color:#17133A}
+.hcell.h3{background:var(--h3);color:#17133A}
+.hcell.h4{background:var(--h4);color:#FFFFFF}
+.hcell.none{color:var(--faint);background:var(--fill)}
+.hcell.best{box-shadow:inset 0 0 0 2px var(--text)}
+:root[data-theme="dark"] .hcell.h2,:root[data-theme="dark"] .hcell.h3{color:#F2F4F8}
+:root[data-theme="dark"] .hcell.h4{color:#12151A}
+
+/* use bars */
+.use-row{display:grid;grid-template-columns:84px minmax(0,1fr) 46px;align-items:center;gap:6px;min-height:27px}
+.use-lbl{font-size:11.5px;font-weight:600;color:var(--text);white-space:nowrap}
+.use-track{position:relative;height:10px;border-radius:999px;background:var(--fill)}
+.use-track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--faint);opacity:.5}
+.use-fill{position:absolute;top:0;bottom:0;border-radius:999px}
+.use-fill.pos{left:50%;background:var(--accent)}
+.use-fill.neg{right:50%;background:var(--coral)}
+.use-val{font-family:"JetBrains Mono",Pretendard,monospace;font-size:10.5px;font-weight:700;text-align:right;white-space:nowrap;color:var(--quiet)}
+.use-val.pos{color:var(--accent-text)} .use-val.neg{color:var(--coral)}
+
+/* why & history & checklist */
+.why-card{background:var(--accent-soft);border-radius:var(--r);padding:11px 13px;display:flex;gap:9px;align-items:flex-start}
+.why-tag{flex:none;font-size:10.5px;font-weight:800;color:var(--accent-text);background:var(--card);border-radius:999px;padding:3px 8px;white-space:nowrap;margin-top:1px}
+.why-card p{margin:0;font-size:12.5px;font-weight:600;line-height:1.5}
+.hist-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.clear-confirm{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--quiet);font-weight:600}
+.h-row{background:var(--fill);border-radius:var(--r-sm);padding:8px 10px 9px;margin-top:6px}
+.h-top{display:flex;align-items:center;gap:6px}
+.h-time{font-family:"JetBrains Mono",Pretendard,monospace;font-size:11px;color:var(--quiet)}
+.h-top .grade{margin-left:auto;height:23px;min-width:26px;font-size:12px;border-radius:7px}
+.h-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:5px}
+.h-stat{min-width:0}
+.h-stat .k{display:block;font-size:9.5px;color:var(--quiet);line-height:1.3}
+.h-stat .v{font-family:"JetBrains Mono",Pretendard,monospace;font-size:12px;font-weight:700;white-space:nowrap}
+.h-bars{margin-top:5px;display:grid;gap:3px}
+.h-bar{height:5px;border-radius:999px;background:var(--track);overflow:hidden}
+.h-bar>span{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.h-bar.up>span{background:var(--slate)}
+.empty{margin:8px 2px 2px;font-size:12px;color:var(--quiet);line-height:1.5}
+.check-card{padding:10px 8px 4px}
+.check-card h3{margin:0 6px 2px;font-size:13px;font-weight:800}
+.check-list{list-style:none;margin:0;padding:0}
+.chk-head{width:100%;appearance:none;border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:5px 8px;border-radius:10px;cursor:pointer;text-align:left;font-size:12.5px;font-weight:600}
+.chk-head:active{background:var(--fill)}
+.chk-chev{width:16px;height:16px;color:var(--quiet);transition:transform .15s}
+.chk-head[aria-expanded="true"] .chk-chev{transform:rotate(180deg)}
+.chk-body{margin:0 8px 6px 28px;font-size:11.5px;color:var(--quiet);line-height:1.55}
+.chk-body b{color:var(--text)}
+.foot{margin:2px 2px 0;font-size:10.5px;color:var(--quiet);line-height:1.5}
+.right.summary .detail-only{display:none}
+.right.detail .sum-only{display:none}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hdr">
+<div class="hdr-l">
+<h1>QuickTestNo1</h1>
+<span class="sub" id="hdrSub">인터넷 속도 &amp; 원인 진단</span>
+</div>
+<div class="hdr-c">
+<span class="lbl">기준 요금제</span>
+<div class="chips" id="planChips" role="group" aria-label="기준 요금제"></div>
+</div>
+<div class="hdr-r">
+<div class="seg" role="group" aria-label="보기 모드">
+<button class="seg-btn" id="vSummary" type="button" aria-pressed="false">요약</button>
+<button class="seg-btn" id="vDetail" type="button" aria-pressed="true">상세</button>
+</div>
+<div class="seg" role="group" aria-label="화면 테마">
+<button class="seg-btn" id="tLight" type="button" aria-pressed="false">라이트</button>
+<button class="seg-btn" id="tDark" type="button" aria-pressed="false">다크</button>
+</div>
+</div>
+</header>
+
+<div class="layout">
+<!-- LEFT: 측정기 & 측정값 -->
+<aside class="left" aria-label="측정기와 측정값">
+<section class="card gauge-card" id="gaugeCard" data-phase="idle">
+<div class="gc-top">
+<span class="tag" id="gaugePhase">대기</span>
+<span class="tag mode" id="gaugeMode" hidden>실측</span>
+</div>
+<div class="gauge-wrap">
+<svg viewBox="0 0 260 150" role="img" aria-label="실시간 속도 게이지">
+<path class="g-track" d="M 30 128 A 100 100 0 0 1 230 128" pathLength="100"></path>
+<path class="g-arc" id="gaugeArc" d="M 30 128 A 100 100 0 0 1 230 128" pathLength="100"></path>
+<g id="ticksSpeed">
+<text class="g-tick" x="16" y="132" text-anchor="middle">0</text>
+<text class="g-tick" x="77" y="31" text-anchor="middle">10</text>
+<text class="g-tick" x="187" y="33" text-anchor="middle">100</text>
+<text class="g-tick" x="228" y="73" text-anchor="middle">300</text>
+<text class="g-tick" x="242" y="132" text-anchor="middle">1000</text>
+</g>
+<g id="ticksPing" style="display:none">
+<text class="g-tick" x="16" y="132" text-anchor="middle">0</text>
+<text class="g-tick" x="49" y="51" text-anchor="middle">50</text>
+<text class="g-tick" x="130" y="18" text-anchor="middle">100</text>
+<text class="g-tick" x="211" y="51" text-anchor="middle">150</text>
+<text class="g-tick" x="242" y="132" text-anchor="middle">200</text>
+</g>
+</svg>
+<div class="gauge-val"><span class="gauge-num" id="gaugeValue">—</span><span class="gauge-unit" id="gaugeUnit"></span></div>
+</div>
+<p class="gauge-sub" id="gaugeSub">측정 준비</p>
+<div class="steps" aria-hidden="true">
+<span class="step" data-step="0"><span class="dot"></span>핑</span>
+<span class="step" data-step="1"><span class="dot"></span>다운로드</span>
+<span class="step" data-step="2"><span class="dot"></span>업로드</span>
+<span class="step" data-step="3"><span class="dot"></span>완료</span>
+</div>
+<div class="gc-btns">
+<button id="btnStart" class="btn primary" type="button">
+<svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg><span id="btnStartLabel">측정 시작</span>
+</button>
+<button id="btnDemo" class="btn soft" type="button">데모 미리보기</button>
+</div>
+</section>
+
+<div id="errorBanner" class="banner" role="alert" hidden>
+<svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
+<div class="banner-body">
+<div class="banner-title" id="errTitle"></div>
+<div class="banner-detail" id="errDetail"></div>
+<div class="banner-actions">
+<button id="btnRetry" class="btn primary sm" type="button">다시 시도</button>
+<button id="btnErrDemo" class="btn soft sm" type="button">데모 미리보기</button>
+</div>
+</div>
+<button id="btnErrClose" class="banner-x" type="button" aria-label="오류 안내 닫기">
+<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+</button>
+</div>
+
+<section class="card live-card">
+<div class="card-head"><h3>실시간 속도 파형</h3><span class="hint" id="liveHint">Mbps</span></div>
+<div id="liveChart" class="chart"></div>
+</section>
+
+<div class="kpi-grid" id="kpiGrid" aria-label="측정값 카드"></div>
+
+<section class="card plan-card">
+<div class="plan-line"><span>기준 요금제</span><b id="planLabel">500M</b></div>
+<div class="chips sm" id="planChips2" role="group" aria-label="기준 요금제"></div>
+<p class="note">글로벌 CDN(Cloudflare) 기준 측정이라 국내 기가 인터넷(KT/SKB/LGU+)은 해외망 경유로 다소 낮게 보일 수 있어요.</p>
+</section>
+</aside>
+
+<!-- RIGHT: 분석 대시보드 -->
+<main class="right detail" id="rightPanel">
+<div id="demoNote" class="demo-note" hidden>
+<svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
+<span>시뮬레이션(데모) 데이터예요. 실제 회선 측정값이 아닙니다.</span>
+</div>
+
+<section class="row1" id="sec1" aria-label="핵심 요약과 목표 달성률">
+<div class="card sum-card">
+<div class="card-head"><h3>핵심 요약</h3><span class="hint" id="sumPlanHint">500M 기준</span></div>
+<ul class="sum-list" id="sumList"></ul>
+<div class="met-row">
+<span class="m-l">체감 충족 항목</span>
+<b id="metCount">—</b>
+<span class="met-dots" id="metDots" aria-hidden="true"></span>
+</div>
+<p class="sum-why sum-only" id="sumWhy"></p>
+</div>
+<div class="card ach-card">
+<div class="card-head"><h3>목표 달성률</h3><span class="hint">점선 = 목표 100%</span></div>
+<div id="achBars"></div>
+<p class="note">목표: 다운·업 = 요금제 표기 속도(대칭 가정) · 핑 25ms 이하 · 지터 10ms 이하 · 버퍼블로트 20ms 이하</p>
+</div>
+</section>
+
+<section class="card" aria-label="용도별 등급">
+<div class="card-head"><h3>용도별 체감 등급</h3><span class="hint" id="gradeHint">측정하면 채워져요</span></div>
+<div class="grade-grid" id="gradeGrid"></div>
+</section>
+
+<section class="sec detail-only" id="sec2" aria-label="원인 해부">
+<div class="sec-title"><h2>왜 이렇게 나왔을까</h2><span class="hint">원인 해부 · 추정 항목은 「추정」 표시</span></div>
+<div class="grid2" style="margin-top:6px">
+<div class="card chart-card">
+<div class="card-head"><h3 id="trendTitle">샘플링 구간별 추이</h3><span class="hint">Mbps · ms</span></div>
+<div class="lg"><span><i class="l1"></i>다운로드</span><span><i class="l2"></i>업로드</span><span><i class="l3"></i>핑(점선)</span></div>
+<div id="chartTrend" class="chart"></div>
+</div>
+<div class="card chart-card">
+<div class="card-head"><h3>직전 대비 증감</h3><span class="hint">막대 높이 = 변화율</span></div>
+<div id="chartDelta" class="chart"></div>
+</div>
+<div class="card chart-card">
+<div class="card-head"><h3>병목·손실 흐름</h3><span class="tag est">추정 분해</span></div>
+<div id="chartSankey" class="chart"></div>
+<p class="note">손실 배분은 핑·지터·버퍼블로트로 계산한 추정치예요.</p>
+</div>
+<div class="card chart-card">
+<div class="card-head"><h3>속도 증감 원인</h3><span class="tag est">추정 워터폴</span></div>
+<div id="chartWaterfall" class="chart"></div>
+</div>
+</div>
+</section>
+
+<section class="sec detail-only" id="sec3" aria-label="체감과 패턴">
+<div class="sec-title"><h2>체감 &amp; 패턴</h2><span class="hint">기록이 쌓일수록 정확해져요</span></div>
+<div class="grid2" style="margin-top:6px">
+<div class="card chart-card">
+<div class="card-head"><h3>요일·시간대별 속도</h3><span class="tag" id="heatTag">데모 예시</span></div>
+<div id="chartHeat" class="chart"></div>
+<p class="note" id="heatNote"></p>
+</div>
+<div class="card chart-card">
+<div class="card-head"><h3>용도별 쾌적 / 불편</h3><span class="hint" id="useNote">—</span></div>
+<div id="chartUse" class="chart"></div>
+</div>
+<div class="card chart-card span2">
+<div class="card-head"><h3>속도 ↔ 지연 효율 사분면</h3><span class="hint">참고 평균은 예시</span></div>
+<div id="chartScatter" class="chart"></div>
+</div>
+</div>
+<div class="card why-card detail-only" style="margin-top:10px">
+<span class="why-tag">왜 이렇게 나왔나?</span>
+<p id="whyText">측정을 하면 이곳에 원인 해설이 나타나요.</p>
+</div>
+</section>
+
+<section class="card detail-only" id="histCard" aria-label="측정 히스토리">
+<div class="card-head">
+<h3>측정 히스토리 <span class="hint">최근 10회</span></h3>
+<div class="hist-actions">
+<div id="clearConfirm" class="clear-confirm" hidden>
+<span>정말 지울까요?</span>
+<button id="btnClearYes" class="btn danger sm" type="button">지우기</button>
+<button id="btnClearNo" class="btn soft sm" type="button">취소</button>
+</div>
+<button id="btnClear" class="btn soft sm" type="button">기록 비우기</button>
+</div>
+</div>
+<div id="historyList"></div>
+<p id="historyEmpty" class="empty">아직 저장된 기록이 없어요. 「측정 시작」으로 실제 측정을 하거나 「데모 미리보기」로 화면을 먼저 확인해 보세요.</p>
+</section>
+
+<section class="card check-card detail-only" aria-label="점검 체크리스트">
+<h3>느릴 때 바로 점검 체크리스트</h3>
+<ul class="check-list" id="checkList">
+<li>
+<button class="chk-head" type="button" aria-expanded="false" aria-controls="chk-1">
+<span>01 · 유선(LAN) 연결부터 확인</span>
+<svg class="glyph chk-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+</button>
+<div class="chk-body" id="chk-1" hidden>Wi-Fi 대신 <b>랜선</b>으로 연결해 측정해 보세요. 유선에서도 느리면 공유기·모뎀·통신사 회선 문제로 범위를 좁힐 수 있어요.</div>
+</li>
+<li>
+<button class="chk-head" type="button" aria-expanded="false" aria-controls="chk-2">
+<span>02 · 5GHz·6GHz Wi-Fi로 전환</span>
+<svg class="glyph chk-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+</button>
+<div class="chk-body" id="chk-2" hidden><b>2.4GHz</b>는 속도가 낮고 간섭에 약해요. 공유기 설정에서 5GHz/6GHz SSID로 연결하고 공유기 가까이에서 다시 측정해 보세요.</div>
+</li>
+<li>
+<button class="chk-head" type="button" aria-expanded="false" aria-controls="chk-3">
+<span>03 · 공유기·모뎀 재부팅</span>
+<svg class="glyph chk-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+</button>
+<div class="chk-body" id="chk-3" hidden>전원을 <b>30초 이상</b> 꺼 두었다 켜면 일시적인 오류와 쌓인 연결이 정리돼요. 재부팅 후 1~2분 기다렸다가 다시 측정해 보세요.</div>
+</li>
+<li>
+<button class="chk-head" type="button" aria-expanded="false" aria-controls="chk-4">
+<span>04 · 백그라운드 다운로드 끄기</span>
+<svg class="glyph chk-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+</button>
+<div class="chk-body" id="chk-4" hidden>게임 업데이트, 클라우드 동기화, 영상 스트리밍, 다른 기기의 사용을 잠시 멈추고 측정하면 <b>실제 회선 속도</b>에 가까워져요.</div>
+</li>
+<li>
+<button class="chk-head" type="button" aria-expanded="false" aria-controls="chk-5">
+<span>05 · DNS·통신사 장애 확인</span>
+<svg class="glyph chk-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+</button>
+<div class="chk-body" id="chk-5" hidden>DNS를 <b>1.1.1.1</b> 또는 <b>8.8.8.8</b>로 바꿔 보고, 그래도 지연·끊김이 계속되면 통신사(KT/SKB/LGU+) 고객센터에 장애 접수를 해보세요.</div>
+</li>
+</ul>
+</section>
+
+<p class="foot">실측은 Cloudflare 공개 측정 엔드포인트(speed.cloudflare.com)를 사용해요. 네트워크가 차단된 환경에서는 오류를 안내하고, 「데모 미리보기」는 실제 측정값이 아닌 시뮬레이션입니다.</p>
+</main>
+</div>
+
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="사이트 메뉴">
+<a href="guide.html">가이드</a>
+<a href="about.html">소개</a>
+<a href="privacy.html">개인정보처리방침</a>
+<a href="about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ==================== 1. constants ==================== */
+var CF='https://speed.cloudflare.com';
+var HP='netdiag.h.v1.', HI='netdiag.h.idx.v1', LK='netdiag.last.v1', TK='netdiag.theme.v1', PK='netdiag.plan.v1', VK='netdiag.view.v1';
+var MAXH=10;
+var PLANS=[100,500,1000,2500];
+var PLAB={100:'100M',500:'500M',1000:'1G',2500:'2.5G'};
+var T_PING=25, T_JIT=10, T_BB=20;
+var PH={idle:'대기',ping:'핑 측정',download:'다운로드',upload:'업로드',done:'완료',error:'오류'};
+var STEP={ping:0,download:1,upload:2,done:3};
+var META={
+game:{t:'게임',s:'핑·지터',c:'S 핑 20ms·지터 3ms 이하 · A 35·6 · B 60·12 · C 95·20 · D 초과'},
+stream:{t:'4K 스트리밍',s:'다운로드',c:'S 100Mbps 이상 · A 50 · B 25 · C 12 · D 미만'},
+meet:{t:'화상회의',s:'업로드·핑',c:'S 업 15Mbps·핑 30ms 이하 · A 8·50 · B 4·80 · C 2·120 · D 초과'},
+file:{t:'대용량 파일',s:'다운·업로드',c:'S 다운 200·업 50Mbps 이상 · A 100·20 · B 50·10 · C 20·5 · D 미만'}
+};
+var DEMO_P=[
+{down:[320,520],up:[80,160],ping:[8,16],jitter:[0.6,2],bbloat:[4,14]},
+{down:[80,190],up:[35,75],ping:[13,28],jitter:[1.2,4],bbloat:[6,24]},
+{down:[20,50],up:[7,20],ping:[34,68],jitter:[3.5,11],bbloat:[22,65]},
+{down:[3,10],up:[1.2,4.5],ping:[78,150],jitter:[9,26],bbloat:[55,120]}
+];
+var BANDS=['09–11','11–14','14–17','17–20','20–23'], DAYS=['일','월','화','수','목','금','토'];
+
+/* ==================== 2. utils ==================== */
+function isN(v){return typeof v==='number'&&isFinite(v);}
+function clamp(n,a,b){return n<a?a:(n>b?b:n);}
+function rd(n,d){if(!isN(n))return null;var m=Math.pow(10,d);return Math.round(n*m)/m;}
+function fmt(v,d){return isN(v)?Number(v).toFixed(d==null?1:d):'—';}
+function fmtAxis(v){if(!isN(v))return '0';if(v>=10)return String(Math.round(v));return String(rd(v,1));}
+function median(a){if(!a||!a.length)return null;var x=a.filter(isN).slice().sort(function(p,q){return p-q;});if(!x.length)return null;var m=Math.floor(x.length/2);return x.length%2?x[m]:(x[m-1]+x[m])/2;}
+function jitterOf(a){var x=(a||[]).filter(isN);if(x.length<2)return 0;var s=0;for(var i=1;i<x.length;i++)s+=Math.abs(x[i]-x[i-1]);return s/(x.length-1);}
+function gFrac(sc,v){if(!isN(v)||v<=0)return 0;if(sc==='ping')return clamp(v/200,0,1);return clamp(Math.log10(1+v)/Math.log10(1001),0,1);}
+function niceCeil(v){if(!isN(v)||v<=0)return 10;var e=Math.floor(Math.log10(v)),f=v/Math.pow(10,e);var nf=f<=1?1:f<=2?2:f<=5?5:10;return nf*Math.pow(10,e);}
+function p2(n){return(n<10?'0':'')+n;}
+function fmtDT(ts){if(!isN(ts))return '—';var d=new Date(ts);if(isNaN(d.getTime()))return '—';return p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes());}
+function mkId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function nErr(code,msg,name){var e=new Error(msg||code);e.code=code;if(name)e.name=name;return e;}
+
+/* ==================== 3. grades ==================== */
+function G(g,v){return {g:g,v:v};}
+var ND=G('—','측정값이 부족해 판정하지 못했어요.');
+function gradeGame(p,j){if(!isN(p)||!isN(j))return ND;if(p<=20&&j<=3)return G('S','온라인 게임도 끊김 없이 쾌적해요.');if(p<=35&&j<=6)return G('A','대부분의 게임에서 쾌적한 편이에요.');if(p<=60&&j<=12)return G('B','일반 게임은 무난, 경쟁 게임은 조금 아쉬워요.');if(p<=95&&j<=20)return G('C','핑이 높아 실시간 대전은 끊길 수 있어요.');return G('D','지연이 커서 실시간 게임은 어려워요.');}
+function gradeStream(d){if(!isN(d))return ND;if(d>=100)return G('S','4K UHD도 즉시 로딩돼요.');if(d>=50)return G('A','4K 시청에 여유가 있어요.');if(d>=25)return G('B','4K는 되지만 동시 시청은 빡빡해요.');if(d>=12)return G('C','1080p까지는 무리 없어요.');return G('D','HD 영상도 버퍼링이 생길 수 있어요.');}
+function gradeMeet(u,p){if(!isN(u)||!isN(p))return ND;if(u>=15&&p<=30)return G('S','고화질 회의도 선명하고 안정적이에요.');if(u>=8&&p<=50)return G('A','HD 화상회의에 충분해요.');if(u>=4&&p<=80)return G('B','회의는 되지만 화면이 뭉개질 수 있어요.');if(u>=2&&p<=120)return G('C','음성 위주 통화가 현실적이에요.');return G('D','화상회의가 자주 끊길 수 있어요.');}
+function gradeFile(d,u){if(!isN(d)||!isN(u))return ND;if(d>=200&&u>=50)return G('S','대용량 전송이 몇 초 만에 끝나요.');if(d>=100&&u>=20)return G('A','큰 파일도 부담 없이 주고받아요.');if(d>=50&&u>=10)return G('B','보통 크기 파일은 무난해요.');if(d>=20&&u>=5)return G('C','작은 파일 위주로 쓰는 게 좋아요.');return G('D','대용량 업로드는 오래 걸려요.');}
+function gradeBuf(bb){if(!isN(bb))return null;var v=Math.max(0,bb);if(v<=5)return G('A+','부하를 줘도 지연이 거의 그대로예요.');if(v<=15)return G('A','다운로드 중 지연 증가가 적어요.');if(v<=30)return G('B','조금 느려지지만 쓸 만해요.');if(v<=60)return G('C','다운로드 중 체감이 둔해질 수 있어요.');if(v<=100)return G('D','다른 작업이 눈에 띄게 느려져요.');return G('F','다운로드 중엔 거의 멈춘 듯 느려져요.');}
+function gScore(g){return g==='S'?5:g==='A'?4:g==='B'?3:g==='C'?2:g==='D'?1:null;}
+function overallGrade(gs){if(!gs)return '—';var l=[gs.game,gs.stream,gs.meet,gs.file].map(function(x){return x&&x.g?gScore(x.g):null;}).filter(function(x){return x!=null;});if(!l.length)return '—';var a=l.reduce(function(p,q){return p+q;},0)/l.length;var r=Math.round(a);return r>=5?'S':r>=4?'A':r>=3?'B':r>=2?'C':'D';}
+function gCls(g){return(g==='S'||g==='A')?'g-sa':g==='B'?'g-b':g==='C'?'g-c':(g==='D'||g==='F')?'g-d':'g-none';}
+function deltaInfo(c,p,lower,dig,unit){if(!isN(c)||!isN(p))return{text:'첫 측정',tone:'quiet',hasPrev:false};var df=c-p;if(Math.abs(df)<Math.pow(10,-dig)/2)return{text:'변화 없음',tone:'quiet',hasPrev:true};var up=df>0,g=lower?!up:up;return{text:(up?'▲ ':'▼ ')+fmt(Math.abs(df),dig)+(unit?' '+unit:''),tone:g?'good':'bad',hasPrev:true};}
+function computeDelta(r,p){return{down:deltaInfo(r.down,p?p.down:null,false,1,'Mbps'),up:deltaInfo(r.up,p?p.up:null,false,1,'Mbps'),ping:deltaInfo(r.ping,p?p.ping:null,true,1,'ms'),jitter:deltaInfo(r.jitter,p?p.jitter:null,true,1,'ms')};}
+
+/* ==================== 4. achievement / decompose / use / heat ==================== */
+function achievement(r,plan){
+if(!r)return null;
+var items=[];
+function add(key,label,unit,val,target,lower){
+if(!isN(val)){items.push({key:key,label:label,unit:unit,value:null,target:target,ach:null});return;}
+var a=lower?(target/Math.max(val,0.1))*100:(val/target)*100;
+items.push({key:key,label:label,unit:unit,value:val,target:target,ach:Math.round(Math.min(a,300)*10)/10});
+}
+add('down','다운로드','Mbps',r.down,plan,false);
+add('up','업로드','Mbps',r.up,plan,false);
+add('ping','핑 안정성','ms',r.ping,T_PING,true);
+add('jitter','지터 안정성','ms',r.jitter,T_JIT,true);
+add('bb','버퍼블로트','ms',r.bbloat,T_BB,true);
+var valid=items.filter(function(x){return x.ach!=null;});
+var lowKey=null,lowAch=Infinity,maxAch=0;
+valid.forEach(function(x){if(x.ach<lowAch){lowAch=x.ach;lowKey=x.key;}if(x.ach>maxAch)maxAch=x.ach;});
+if(!valid.length){lowKey=null;lowAch=null;}
+var scaleMax=Math.max(120,Math.ceil(maxAch/20)*20);
+return {items:items,lowKey:lowKey,lowAch:lowAch,scaleMax:scaleMax};
+}
+function decompose(r,plan){
+if(!r||!isN(r.down))return null;
+var loss=Math.max(0,plan-r.down), over=Math.max(0,r.down-plan);
+if(loss<=0)return{plan:plan,measured:r.down,loss:0,over:over,items:[]};
+var wc=0.45;
+var ww=(r.jitter>8||r.ping>40)?0.30:0.20;
+var wg=!isN(r.bbloat)?0.20:r.bbloat>60?0.45:r.bbloat>30?0.35:r.bbloat>10?0.25:0.12;
+var sum=wc+ww+wg;
+var a=rd(loss*wc/sum,1), b=rd(loss*ww/sum,1), c=Math.max(0,rd(loss-a-b,1));
+return{plan:plan,measured:r.down,loss:loss,over:0,items:[
+{key:'cdn',label:'해외망/CDN 오버헤드',value:a,est:true},
+{key:'wifi',label:'Wi-Fi/공유기 감쇠',value:b,est:true},
+{key:'cong',label:'혼잡/버퍼블로트',value:c,est:true}
+]};
+}
+function waterfallData(r,plan){
+if(!r||!isN(r.down))return null;
+var diff=r.down-plan;
+if(diff>=0)return{plan:plan,measured:r.down,steps:[{key:'over',label:'초과 달성',delta:rd(diff,1),est:true}]};
+var loss=-diff;
+var wp=0.30;
+var wl=(r.ping>60||(isN(r.bbloat)&&r.bbloat>30))?0.40:(r.ping>30?0.32:0.22);
+var wg=1-wp-wl;
+var s1=rd(loss*wp,1), s2=rd(loss*wl,1), s3=Math.max(0,rd(loss-s1-s2,1));
+return{plan:plan,measured:r.down,steps:[
+{key:'proto',label:'프로토콜 손실',delta:-s1,est:true},
+{key:'lat',label:'지연·버퍼',delta:-s2,est:true},
+{key:'cong',label:'시간대 혼잡',delta:-s3,est:true}
+]};
+}
+function nextAction(r,ach,plan){
+if(!r)return '측정을 시작해 보세요.';
+if(ach&&ach.lowAch!=null&&ach.lowAch>=100)return '지금 상태가 좋아요 · 시간대를 바꿔 한 번 더 측정해 추이를 쌓아 보세요.';
+var low=ach?ach.lowKey:null;
+if(low==='down'||low==='up')return(r.jitter>8||r.ping>40)?'5GHz·6GHz Wi-Fi 또는 유선(LAN)으로 바꿔 다시 측정해 보세요.':'공유기 가까이에서 유선(LAN)으로 다시 측정해 보세요.';
+if(low==='ping'||low==='jitter')return '공유기·모뎀을 30초 꺼 두었다 켜고 유선으로 다시 측정해 보세요.';
+if(low==='bb')return '다운로드·업데이트·클라우드 동기화를 끄고 다시 측정해 보세요.';
+return '유선(LAN)으로 다시 측정해 원인을 좁혀 보세요.';
+}
+function summaryLines(r,plan){
+if(!r)return{lines:['아직 측정 기록이 없어요. 「측정 시작」으로 실제 측정을 하거나 「데모 미리보기」로 예시를 볼 수 있어요.','기준 요금제를 고르면 목표선과 달성률이 바로 다시 계산돼요.','요금제 칩(100M·500M·1G·2.5G)을 눌러 기준을 바꿔 보세요.']};
+var ach=achievement(r,plan), da=r.down/plan*100;
+var l1=da>=100?(PLAB[plan]+' 요금제 대비 다운로드 달성률 '+Math.round(da)+'% · 목표를 넘어섰어요.'):(PLAB[plan]+' 요금제 대비 다운로드 달성률 '+Math.round(da)+'% ('+fmt(r.down,1)+' Mbps) · 목표까지 '+fmt(Math.max(0,plan-r.down),1)+' Mbps 부족해요.');
+var wf=waterfallData(r,plan), big=null;
+if(wf&&wf.steps)wf.steps.forEach(function(s){if(!big||s.delta<big.delta)big=s;});
+var l2=big&&big.delta<0?('가장 큰 저하 요인: '+big.label+'(추정) '+fmt(big.delta,1)+' Mbps'):'요금제 목표 대비 뚜렷한 저하 요인이 없어요.';
+return{lines:[l1,l2,'바로 해 볼 조치: '+nextAction(r,ach,plan)]};
+}
+function whySentence(r,plan){
+if(!r)return '측정을 하면 이곳에 「왜 이렇게 나왔는지」 원인 해설이 나타나요.';
+var ach=achievement(r,plan), wf=waterfallData(r,plan), big=null;
+if(wf&&wf.steps)wf.steps.forEach(function(s){if(!big||s.delta<big.delta)big=s;});
+var head=PLAB[plan]+' 목표('+plan+'Mbps) 기준 ';
+if(ach.lowAch!=null&&ach.lowAch>=100)return head+'모든 항목이 목표를 채웠어요. 다운로드 '+fmt(r.down,1)+' Mbps · 핑 '+fmt(r.ping,1)+'ms · 지터 '+fmt(r.jitter,1)+'ms로 쾌적한 상태예요.';
+var low=null; ach.items.forEach(function(x){if(x.key===ach.lowKey)low=x;});
+var parts=[];
+if(low)parts.push(low.label+' 달성률이 '+Math.round(low.ach)+'%로 가장 낮아요');
+if(big&&big.delta<0)parts.push('손실은 '+big.label+'(추정 '+fmt(Math.abs(big.delta),1)+' Mbps)이 가장 커요');
+if(isN(r.bbloat)&&r.bbloat>T_BB)parts.push('다운로드 중 지연이 +'+fmt(r.bbloat,1)+'ms 늘어요');
+return head+parts.join(', ')+'. '+nextAction(r,ach,plan);
+}
+var GSCORE={S:88,A:62,B:18,C:-45,D:-82};
+function useScores(r){
+var keys=[['game','게임'],['stream','4K 스트리밍'],['meet','화상회의'],['file','대용량 파일']];
+var out=keys.map(function(k){
+var g=r&&r.grades&&r.grades[k[0]]?r.grades[k[0]].g:null;
+var s=g&&GSCORE[g]!=null?GSCORE[g]:null;
+return{key:k[0],label:k[1],score:s};
+});
+var web=null;
+if(r&&isN(r.down)&&isN(r.ping)){
+if(r.down>=100&&r.ping<=40)web=86;else if(r.down>=50&&r.ping<=60)web=60;else if(r.down>=20&&r.ping<=80)web=20;else if(r.down>=10)web=-40;else web=-80;
+}
+out.push({key:'web',label:'웹 브라우징',score:web});
+return out;
+}
+function heatData(history){
+var real=(history||[]).filter(function(e){return e.mode==='real'&&isN(e.down)&&isN(e.ts);});
+function bi(h){if(h<11)return 0;if(h<14)return 1;if(h<17)return 2;if(h<20)return 3;return 4;}
+if(real.length>=3){
+var sum=[],cnt=[];
+for(var i=0;i<5;i++){sum.push([0,0,0,0,0,0,0]);cnt.push([0,0,0,0,0,0,0]);}
+real.forEach(function(e){var d=new Date(e.ts),r=bi(d.getHours()),c=d.getDay();sum[r][c]+=e.down;cnt[r][c]+=1;});
+var cells=sum.map(function(row,r){return row.map(function(v,c){return cnt[r][c]?rd(v/cnt[r][c],1):null;});});
+return{cells:cells,isDemo:false,n:real.length};
+}
+var bf=[1.04,1.0,0.95,0.74,0.64], df=[1.02,0.99,0.98,0.97,0.93,0.99,1.05], dc=[];
+for(var rr=0;rr<5;rr++){var row=[];for(var cc=0;cc<7;cc++){var nz=(((rr*7+cc*13)%11)-5)/100;row.push(Math.round(420*bf[rr]*df[cc]*(1+nz)*10)/10);}dc.push(row);}
+return{cells:dc,isDemo:true,n:real.length};
+}
+
+/* ==================== 5. store ==================== */
+function finiteOrNull(v){return isN(v)?rd(v,1):null;}
+function computeResult(run,ts){
+var down=finiteOrNull(run.down),up=finiteOrNull(run.up),ping=finiteOrNull(run.ping),jitter=finiteOrNull(run.jitter),bb=finiteOrNull(run.bbloat);
+var grades={game:gradeGame(ping,jitter),stream:gradeStream(down),meet:gradeMeet(up,ping),file:gradeFile(down,up)};
+grades.overall=overallGrade(grades);
+function arr(a,max){return (a||[]).filter(isN).slice(0,max||40).map(function(v){return rd(Math.max(0,v),1);});}
+return{id:mkId(),ts:isN(ts)?ts:Date.now(),mode:run.mode==='demo'?'demo':'real',down:down,up:up,ping:ping,jitter:jitter,bb:bb,grades:grades,d:arr(run.dSamp),u:arr(run.uSamp),p:arr(run.pings)};
+}
+function sanG(g){if(!g||typeof g!=='object')return{g:'—',v:ND.v};return{g:typeof g.g==='string'?g.g:'—',v:typeof g.v==='string'?g.v:'—'};}
+function sanEntry(e){
+if(!e||typeof e!=='object')return null;
+var ts=isN(e.ts)?e.ts:Date.now();
+var gs=(e.grades&&typeof e.grades==='object')?{game:sanG(e.grades.game),stream:sanG(e.grades.stream),meet:sanG(e.grades.meet),file:sanG(e.grades.file),overall:typeof e.grades.overall==='string'?e.grades.overall:'—'}:{game:sanG(null),stream:sanG(null),meet:sanG(null),file:sanG(null),overall:'—'};
+function nArr(a){return Array.isArray(a)?a.filter(isN).slice(0,40).map(function(v){return rd(v,1);}):[];}
+var o={id:typeof e.id==='string'&&e.id?e.id:(ts.toString(36)+'-'+Math.random().toString(36).slice(2,7)),ts:ts,mode:e.mode==='demo'?'demo':'real',
+down:finiteOrNull(e.down),up:finiteOrNull(e.up),ping:finiteOrNull(e.ping),jitter:finiteOrNull(e.jitter),bb:finiteOrNull(e.bb),grades:gs,d:nArr(e.d),u:nArr(e.u),p:nArr(e.p)};
+if(e.delta&&typeof e.delta==='object'){var d={};['down','up','ping','jitter'].forEach(function(k){var x=e.delta[k];d[k]=x&&typeof x==='object'?{text:typeof x.text==='string'?x.text:'—',tone:x.tone==='good'||x.tone==='bad'?x.tone:'quiet',hasPrev:!!x.hasPrev}:{text:'첫 측정',tone:'quiet',hasPrev:false};});o.delta=d;}
+return o;
+}
+function createStore(st){
+function idx(){try{var raw=st.getItem(HI),a=raw?JSON.parse(raw):[];return Array.isArray(a)?a.filter(function(x){return typeof x==='string';}):[];}catch(e){return[];}}
+var api={
+list:function(){var ids=idx(),out=[];for(var i=0;i<ids.length;i++){try{var raw=st.getItem(HP+ids[i]);if(!raw)continue;var e=sanEntry(JSON.parse(raw));if(e)out.push(e);}catch(x){}}out.sort(function(a,b){return b.ts-a.ts;});return out.slice(0,MAXH);},
+add:function(e){var c=sanEntry(e);if(!c)return null;try{st.setItem(HP+c.id,JSON.stringify(c));var ids=idx().filter(function(x){return x!==c.id;});ids.unshift(c.id);while(ids.length>MAXH){var d=ids.pop();try{st.removeItem(HP+d);}catch(x){}}st.setItem(HI,JSON.stringify(ids));}catch(x){}return c;},
+clear:function(){try{var ids=idx();for(var i=0;i<ids.length;i++)st.removeItem(HP+ids[i]);if(typeof st.length==='number'&&typeof st.key==='function'){var ks=[];for(var j=0;j<st.length;j++){var k=st.key(j);if(k&&k.indexOf(HP)===0)ks.push(k);}for(var n=0;n<ks.length;n++)st.removeItem(ks[n]);}st.removeItem(HI);st.removeItem(LK);}catch(x){}},
+getLast:function(){try{var raw=st.getItem(LK),o=raw?JSON.parse(raw):null;if(!o||typeof o!=='object')return{real:null,demo:null};return{real:sanEntry(o.real),demo:sanEntry(o.demo)};}catch(x){return{real:null,demo:null};}},
+setLast:function(m,e){var c=api.getLast(),cl=sanEntry(e);c[m==='demo'?'demo':'real']=cl;try{st.setItem(LK,JSON.stringify(c));}catch(x){}}
+};
+return api;
+}
+function findPrev(hist,cur){
+if(!cur)return null;var best=null;
+for(var i=0;i<(hist||[]).length;i++){var e=hist[i];if(e.id===cur.id||e.ts>=cur.ts||e.mode!==cur.mode)continue;if(!best||e.ts>best.ts)best=e;}
+return best;
+}
+
+/* ==================== 6. errors & transports ==================== */
+function classifyError(err){
+if(!err)return{kind:'unknown',title:'측정에 실패했어요',detail:'알 수 없는 오류가 발생했어요. 잠시 후 다시 시도해 주세요.'};
+if(err.code==='offline')return{kind:'offline',title:'인터넷에 연결되어 있지 않아요',detail:'기기의 Wi-Fi 또는 모바일 데이터 연결을 확인한 뒤 다시 시도해 주세요.'};
+if(err.name==='AbortError'||err.code==='cancelled')return{kind:'abort',title:'측정이 취소됐어요',detail:'새 측정을 시작해 기존 측정을 중단했어요.'};
+if(err.name==='TimeoutError'||err.code==='timeout')return{kind:'timeout',title:'측정 서버 응답 시간이 초과됐어요',detail:'정해진 시간 안에 응답이 오지 않았어요. 연결 상태를 확인하거나 잠시 후 다시 시도해 주세요.'};
+if(err.status===429)return{kind:'rate',title:'측정 요청이 너무 많아요 (HTTP 429)',detail:'Cloudflare 측정 서버가 잠시 요청을 제한했어요. 1~2분 뒤에 다시 시도해 주세요.'};
+if(isN(err.status)&&err.status>=500)return{kind:'server',title:'측정 서버에 일시적인 오류가 있어요 (HTTP '+err.status+')',detail:'Cloudflare 측정 서버 문제일 수 있어요. 잠시 후 다시 시도해 주세요.'};
+if(isN(err.status))return{kind:'http',title:'측정 서버가 요청을 거부했어요 (HTTP '+err.status+')',detail:'잠시 후 다시 시도해 주세요. 계속되면 방화벽·프록시 설정을 확인해 보세요.'};
+if(err.name==='TypeError'||err.code==='network')return{kind:'blocked',title:'외부 측정 서버에 연결하지 못했어요',detail:'이 화면이 실행되는 환경이 외부 서버(Cloudflare)로의 직접 요청을 막았거나 CORS가 허용되지 않았어요. 미니앱 화면은 네트워크가 차단되어 있을 수 있고, 같은 페이지를 일반 브라우저에서 열면 실측이 동작해요. 지금은 「데모 미리보기」로 화면과 등급 계산을 확인할 수 있어요.'};
+if(err.code==='nodata')return{kind:'nodata',title:'측정 데이터를 받지 못했어요',detail:'연결은 되었지만 전송된 데이터가 없어요. 잠시 후 다시 시도해 주세요.'};
+return{kind:'unknown',title:'측정에 실패했어요',detail:String((err&&err.message)||err||'알 수 없는 오류')};
+}
+function realTransport(){
+var cancelled=false,ctrls=[],xhrs=[];
+function now(){return(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();}
+function cancel(){cancelled=true;for(var i=0;i<ctrls.length;i++){try{ctrls[i].abort();}catch(x){}}ctrls=[];for(var j=0;j<xhrs.length;j++){try{xhrs[j].abort();}catch(x){}}xhrs=[];}
+function stErr(s){var e=new Error('HTTP '+s);e.status=s;return e;}
+function ctrlFor(tms){var c=new AbortController(),to=false;ctrls.push(c);var tid=setTimeout(function(){to=true;try{c.abort();}catch(x){}},tms);
+return{c:c,to:function(){return to;},done:function(){clearTimeout(tid);var i=ctrls.indexOf(c);if(i>=0)ctrls.splice(i,1);}};}
+async function probe(){
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+var mc=ctrlFor(5000),t0=now();
+try{
+var res=await fetch(CF+'/__down?bytes=0',{method:'GET',cache:'no-store',mode:'cors',signal:mc.c.signal});
+if(!res.ok)throw stErr(res.status);
+try{await res.arrayBuffer();}catch(x){}
+return{ms:Math.max(0,now()-t0)};
+}catch(e){
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+if(mc.to())throw nErr('timeout','probe timeout','TimeoutError');
+if(e&&e.name==='AbortError')throw nErr('cancelled','cancelled','AbortError');
+throw e;
+}finally{mc.done();}
+}
+async function download(o){
+var dur=o.durationMs||8000,cb=o.onSample||function(){};
+var start=now(),total=0,lastT=start,lastB=0,chunk=1000000;
+while(now()-start<dur){
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+var mc=ctrlFor(20000);
+try{
+var res=await fetch(CF+'/__down?bytes='+chunk,{method:'GET',cache:'no-store',mode:'cors',signal:mc.c.signal});
+if(!res.ok)throw stErr(res.status);
+if(!res.body||typeof res.body.getReader!=='function'){
+var buf=await res.arrayBuffer();total+=buf.byteLength;
+var t1=now();
+if(t1-lastT>=200){var dt1=(t1-lastT)/1000,v1=(total-lastB)*8/1e6/dt1;lastT=t1;lastB=total;if(isN(v1))cb(Math.max(0,v1),(t1-start)/1000);}
+}else{
+var rdr=res.body.getReader();
+while(true){
+var st=await rdr.read();if(st.done)break;
+total+=st.value.byteLength;
+var t=now();
+if(t-lastT>=200){var dt=(t-lastT)/1000,mb=(total-lastB)*8/1e6/dt;lastT=t;lastB=total;if(isN(mb))cb(Math.max(0,mb),(t-start)/1000);}
+if(t-start>=dur){try{rdr.cancel();}catch(x){}break;}
+}
+}
+var el=Math.max(0.05,(now()-start)/1000),avg=total*8/1e6/el;
+if(avg>0)chunk=Math.round(clamp(avg*1e6/8,512000,25000000));
+}catch(e){
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+if(mc.to())throw nErr('timeout','download timeout','TimeoutError');
+if(e&&e.name==='AbortError')throw nErr('cancelled','cancelled','AbortError');
+throw e;
+}finally{mc.done();}
+}
+var ms=now()-start;
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+if(total<=0||ms<=0)throw nErr('nodata','no download bytes');
+return{mbps:total*8/1e6/(ms/1000),bytes:total,ms:ms};
+}
+function fillBuff(sz){var b=new Uint8Array(sz),sd=123456789;for(var i=0;i<sz;i++){sd=(sd*1103515245+12345)&0x7fffffff;b[i]=sd&255;}return b;}
+function sendChunk(buf,onProg){
+return new Promise(function(res,rej){
+if(cancelled){rej(nErr('cancelled','cancelled','AbortError'));return;}
+var xhr=new XMLHttpRequest();xhrs.push(xhr);
+function clean(){var i=xhrs.indexOf(xhr);if(i>=0)xhrs.splice(i,1);}
+xhr.open('POST',CF+'/__up',true);xhr.timeout=20000;
+xhr.upload.onprogress=function(e){if(e&&e.lengthComputable&&e.loaded>=0)onProg(e.loaded);};
+xhr.onload=function(){clean();if(xhr.status>=200&&xhr.status<300)res({sent:buf.length});else rej(stErr(xhr.status));};
+xhr.onerror=function(){clean();rej(nErr('network','upload network error'));};
+xhr.ontimeout=function(){clean();rej(nErr('timeout','upload timeout','TimeoutError'));};
+xhr.onabort=function(){clean();rej(nErr('cancelled','cancelled','AbortError'));};
+try{xhr.send(buf);}catch(e){clean();rej(e);}
+});
+}
+async function upload(o){
+var dur=o.durationMs||6000,cb=o.onSample||function(){};
+var start=now(),committed=0,lastT=start,lastB=0,chunk=512000,buf=fillBuff(chunk),sentAny=0;
+while(now()-start<dur){
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+var base=committed,r;
+try{
+r=await sendChunk(buf,function(loaded){
+var t=now();
+if(t-lastT>=200){var cur=base+loaded,dt=(t-lastT)/1000,mb=(cur-lastB)*8/1e6/dt;lastT=t;lastB=cur;if(isN(mb))cb(Math.max(0,mb),(t-start)/1000);}
+});
+}catch(e){
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+throw e;
+}
+committed+=r.sent;sentAny+=r.sent;
+var el=Math.max(0.05,(now()-start)/1000),avg=committed*8/1e6/el;
+if(avg>0){var nx=Math.round(clamp(avg*1e6/8*0.8,131072,8000000)/65536)*65536;if(nx>0&&nx!==chunk){chunk=nx;buf=fillBuff(chunk);}}
+}
+var ms=now()-start;
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+if(sentAny<=0||ms<=0)throw nErr('nodata','no upload bytes');
+return{mbps:sentAny*8/1e6/(ms/1000),bytes:sentAny,ms:ms};
+}
+return{probe:probe,download:download,upload:upload,cancel:cancel};
+}
+function demoTransport(sched,rng){
+var rand=typeof rng==='function'?rng:Math.random;
+var pk=DEMO_P[Math.floor(rand()*DEMO_P.length)%DEMO_P.length];
+function bt(a,b){return a+(b-a)*rand();}
+var pf={down:bt(pk.down[0],pk.down[1]),up:bt(pk.up[0],pk.up[1]),ping:bt(pk.ping[0],pk.ping[1]),jitter:bt(pk.jitter[0],pk.jitter[1]),bbloat:bt(pk.bbloat[0],pk.bbloat[1])};
+var cancelled=false;
+function nz(s){return 1+(rand()*2-1)*s;}
+async function probe(loaded){
+await sched.sleep(110+rand()*90);
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+var base=pf.ping+(loaded?pf.bbloat:0),jit=(rand()*2-1)*pf.jitter*0.6;
+return{ms:Math.max(0.8,base+jit)};
+}
+async function runPhase(rate,dur,spread,cb){
+var start=sched.now(),bytes=0,step=120;
+while(sched.now()-start<dur){
+await sched.sleep(step);
+if(cancelled)throw nErr('cancelled','cancelled','AbortError');
+var el=(sched.now()-start)/1000;if(el*1000>dur)el=dur/1000;
+var prog=Math.min(1,el/(dur/1000*0.3)),ramp=0.58+0.42*prog;
+var v=Math.max(0.05,rate*ramp*nz(spread));
+bytes+=v*1e6/8*(step/1000);cb(v,el);
+}
+var ms=sched.now()-start;
+return{mbps:bytes*8/1e6/Math.max(0.05,ms/1000),bytes:Math.round(bytes),ms:ms};
+}
+return{
+probe:probe,
+download:function(o){return runPhase(pf.down,o.durationMs||3200,0.08,o.onSample||function(){});},
+upload:function(o){return runPhase(pf.up,o.durationMs||2400,0.09,o.onSample||function(){});},
+cancel:function(){cancelled=true;},
+profile:pf
+};
+}
+
+/* ==================== 7. engine ==================== */
+function createEngine(deps){
+var sched=deps.scheduler,tf=deps.transportFactory,onU=deps.onUpdate||function(){},onR=deps.onResult||function(){},onE=deps.onError||function(){};
+var token=0,curT=null,running=false;
+function cancel(){token++;running=false;if(curT&&curT.cancel){try{curT.cancel();}catch(x){}}curT=null;}
+async function run(mode){
+cancel();
+var my=++token;running=true;
+var alive=function(){return token===my;};
+var tr=tf(mode,sched);curT=tr;
+var phase='ping';
+var rd0={mode:mode==='demo'?'demo':'real',start:sched.now(),phase:'ping',pings:[],loadedPings:[],dSamp:[],uSamp:[],ping:null,jitter:null,down:null,up:null,bbloat:null,idlePing:null,loadedPing:null};
+function emit(){if(alive()){rd0.phase=phase;onU({phase:phase,mode:rd0.mode,run:rd0});}}
+try{
+if(mode==='real'&&typeof navigator!=='undefined'&&navigator.onLine===false)throw nErr('offline','offline');
+emit();
+for(var i=0;i<6;i++){
+var rp=await tr.probe(false);
+if(!alive())return;
+if(rp&&isN(rp.ms))rd0.pings.push(rp.ms);
+emit();
+}
+if(!rd0.pings.length)throw nErr('nodata','no ping data');
+var up2=rd0.pings.length>=4?rd0.pings.slice(2):rd0.pings.slice();
+rd0.ping=rd(median(up2),1);rd0.jitter=rd(jitterOf(up2),1);rd0.idlePing=rd0.ping;
+
+phase='download';emit();
+var active=true;
+var loop=(async function(){
+await sched.sleep(600);
+while(active&&alive()){
+try{var rl=await tr.probe(true);if(alive()&&rl&&isN(rl.ms))rd0.loadedPings.push(rl.ms);}catch(x){}
+await sched.sleep(1000);
+}
+})();
+var dl;
+try{
+dl=await tr.download({durationMs:rd0.mode==='real'?8000:3200,onSample:function(mb,el){
+if(!alive()||!isN(mb))return;
+var t=rd((sched.now()-rd0.start)/1000,2);
+rd0.dSamp.push(rd(Math.max(0,mb),1));emit();
+}});
+}finally{active=false;}
+if(!alive())return;
+if(!dl||!isN(dl.mbps)||dl.mbps<=0)throw nErr('nodata','no download data');
+rd0.down=rd(dl.mbps,1);
+if(!rd0.dSamp.length)rd0.dSamp.push(rd0.down);
+
+phase='upload';emit();
+var ul=await tr.upload({durationMs:rd0.mode==='real'?6000:2400,onSample:function(mb){
+if(!alive()||!isN(mb))return;
+rd0.uSamp.push(rd(Math.max(0,mb),1));emit();
+}});
+if(!alive())return;
+if(!ul||!isN(ul.mbps)||ul.mbps<=0)throw nErr('nodata','no upload data');
+rd0.up=rd(ul.mbps,1);
+if(!rd0.uSamp.length)rd0.uSamp.push(rd0.up);
+
+if(rd0.loadedPings.length&&rd0.idlePing!=null){
+rd0.loadedPing=rd(median(rd0.loadedPings),1);
+rd0.bbloat=rd(Math.max(0,rd0.loadedPing-rd0.idlePing),1);
+}
+phase='done';rd0.phase=phase;running=false;curT=null;
+var res=computeResult(rd0,Date.now());
+if(alive())onR(res,rd0);
+}catch(err){
+if(!alive())return;
+running=false;curT=null;
+if(err&&err.name==='AbortError'&&err.code==='cancelled')return;
+var info=classifyError(err);info.phase=phase;
+onE(info,err,phase);
+}
+}
+return{run:function(m){return run(m);},cancel:cancel,isRunning:function(){return running;}};
+}
+
+/* ==================== 8. svg / html builders ==================== */
+function emptySvg(W,H,msg){
+return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+esc(msg)+'">'+
+'<text x="'+(W/2).toFixed(1)+'" y="'+(H/2).toFixed(1)+'" text-anchor="middle" font-size="11.5" fill="var(--faint)">'+esc(msg)+'</text></svg>';
+}
+function buildTrend(d,width,height,mini){
+var W=Math.max(220,Math.round(isN(width)?width:340));
+var H=height||200;
+var down=(d&&d.down)?d.down:[], up=(d&&d.up)?d.up:[], ping=(d&&d.ping)?d.ping:[];
+var n=Math.max(down.length,up.length,ping.length);
+if(n<1)return emptySvg(W,H,mini?'측정을 시작하면 속도 파형이 그려져요':'측정하면 다운로드·업로드·핑 추이가 그려져요');
+var maxD=1,maxP=1;
+down.forEach(function(v){if(isN(v)&&v>maxD)maxD=v;});up.forEach(function(v){if(isN(v)&&v>maxD)maxD=v;});ping.forEach(function(v){if(isN(v)&&v>maxP)maxP=v;});
+var niceD=niceCeil(maxD),niceP=niceCeil(maxP);
+var hasP=ping.some(isN);
+var ml=mini?6:32, mr=(!mini&&hasP)?30:(mini?6:10), mt=mini?6:8, mb=mini?4:20;
+var pw=W-ml-mr, ph=H-mt-mb;
+function X(i){return ml+(n===1?pw/2:i/(n-1)*pw);}
+function YD(v){return mt+(1-clamp(v/niceD,0,1))*ph;}
+function YP(v){return mt+(1-clamp(v/niceP,0,1))*ph;}
+var o='';
+if(!mini){
+[0,0.5,1].forEach(function(f){
+var y=YD(niceD*f);
+o+='<line x1="'+ml+'" y1="'+y.toFixed(1)+'" x2="'+(W-mr)+'" y2="'+y.toFixed(1)+'" stroke="var(--track)" stroke-width="1"></line>';
+o+='<text x="'+(ml-5)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="9.5" fill="var(--quiet)">'+fmtAxis(niceD*f)+'</text>';
+});
+if(hasP){
+[0,0.5,1].forEach(function(f){
+var y=YP(niceP*f);
+o+='<text x="'+(W-mr+5)+'" y="'+(y+3.5).toFixed(1)+'" font-size="9.5" fill="var(--coral)">'+fmtAxis(niceP*f)+'</text>';
+});
+}
+var lab=(d&&d.labels)||null;
+var l0=lab&&lab[0]?lab[0]:'1', l1=lab&&lab[lab.length-1]?lab[lab.length-1]:String(n);
+o+='<text x="'+ml+'" y="'+(H-5)+'" font-size="9.5" fill="var(--quiet)">'+esc(l0)+'</text>';
+o+='<text x="'+(W-mr)+'" y="'+(H-5)+'" text-anchor="end" font-size="9.5" fill="var(--quiet)">'+esc(l1)+'</text>';
+}else{
+o+='<line x1="'+ml+'" y1="'+(H-mb).toFixed(1)+'" x2="'+(W-mr)+'" y2="'+(H-mb).toFixed(1)+'" stroke="var(--track)" stroke-width="1"></line>';
+}
+function series(vals,Yfn,cls,dot,allowGap){
+var segs=[],cur=[];
+for(var i=0;i<vals.length;i++){
+if(isN(vals[i]))cur.push(i);
+else if(!allowGap&&cur.length){segs.push(cur);cur=[];}
+}
+if(cur.length)segs.push(cur);
+var out='';
+segs.forEach(function(seg){
+if(seg.length===1){var i=seg[0];out+='<circle class="'+dot+'" cx="'+X(i).toFixed(1)+'" cy="'+Yfn(vals[i]).toFixed(1)+'" r="'+(mini?2:2.6)+'"></circle>';return;}
+var pts=seg.map(function(i){return X(i).toFixed(1)+','+Yfn(vals[i]).toFixed(1);}).join(' ');
+out+='<polyline class="'+cls+'" points="'+pts+'"></polyline>';
+if(!mini||seg.length){var li=seg[seg.length-1];out+='<circle class="'+dot+'" cx="'+X(li).toFixed(1)+'" cy="'+Yfn(vals[li]).toFixed(1)+'" r="'+(mini?2:3)+'"></circle>';}
+});
+return out;
+}
+o+=series(down,YD,'ln-d','dt-d',false);
+o+=series(up,YD,'ln-u','dt-u',false);
+if(hasP)o+=series(ping,YP,'ln-p','dt-p',false);
+return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="속도 추이 차트">'+o+'</svg>';
+}
+function buildDelta(r,prev,width){
+var W=Math.max(240,Math.round(isN(width)?width:340)),H=188;
+if(!r||!prev)return emptySvg(W,H,'직전 기록이 없어요. 한 번 더 측정하면 증감이 표시돼요.');
+var items=[
+{l:'다운',c:r.down,p:prev.down,unit:'Mbps',lower:false},
+{l:'업',c:r.up,p:prev.up,unit:'Mbps',lower:false},
+{l:'핑',c:r.ping,p:prev.ping,unit:'ms',lower:true},
+{l:'지터',c:r.jitter,p:prev.jitter,unit:'ms',lower:true}
+];
+var any=false,maxPct=1;
+items.forEach(function(it){if(isN(it.c)&&isN(it.p)){any=true;it.diff=it.c-it.p;it.pct=it.p>0?it.diff/it.p*100:(it.diff===0?0:(it.diff>0?100:-100));var a=Math.abs(it.pct);if(a>maxPct)maxPct=a;}else{it.diff=null;it.pct=null;}});
+if(!any)return emptySvg(W,H,'직전 기록과 비교할 수치가 없어요.');
+var nicePct=niceCeil(maxPct);
+var mt=22,mb=26,mid=mt+(H-mt-mb)/2,half=(H-mt-mb)/2-6;
+var slot=(W-12)/4,bw=Math.min(34,slot-16);
+var o='<line x1="6" y1="'+mid.toFixed(1)+'" x2="'+(W-6)+'" y2="'+mid.toFixed(1)+'" stroke="var(--line)" stroke-width="1"></line>';
+items.forEach(function(it,i){
+var cx=6+slot*i+slot/2,x=cx-bw/2;
+var y=mid;
+o+='<text x="'+cx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10.5" fill="var(--quiet)">'+it.l+'</text>';
+if(it.diff==null){o+='<text x="'+cx.toFixed(1)+'" y="'+(mid-4).toFixed(1)+'" text-anchor="middle" font-size="9.5" fill="var(--faint)">—</text>';return;}
+var h=Math.max(2,Math.abs(it.pct)/nicePct*half);
+var good=it.lower?it.diff<0:it.diff>0;
+var fill=it.diff===0?'var(--slate)':good?'var(--accent)':'var(--coral)';
+var yy=it.diff>=0?mid-h:mid;
+if(it.diff!==0)o+='<rect x="'+x.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" fill="'+fill+'" opacity=".8"><title>'+it.l+' '+fmt(it.diff,1)+' '+it.unit+' ('+(it.pct>=0?'+':'')+fmt(it.pct,1)+'%)</title></rect>';
+var ty=it.diff>=0?yy-5:yy+h+12;
+var sign=it.diff>0?'+':'';
+o+='<text x="'+cx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+(good?'var(--accent-text)':'var(--coral)')+'">'+sign+fmt(it.diff,1)+'</text>';
+});
+o+='<text x="6" y="12" font-size="9.5" fill="var(--quiet)">'+fmtAxis(nicePct)+'% 변화 기준선</text>';
+return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="직전 대비 증감 차트">'+o+'</svg>';
+}
+function ribbon(x1,y1,h1,x2,y2,h2){
+var cx=((x1+x2)/2).toFixed(1);
+return 'M'+x1+' '+y1.toFixed(1)+' C'+cx+' '+y1.toFixed(1)+' '+cx+' '+y2.toFixed(1)+' '+x2+' '+y2.toFixed(1)+
+' L'+x2+' '+(y2+h2).toFixed(1)+' C'+cx+' '+(y2+h2).toFixed(1)+' '+cx+' '+(y1+h1).toFixed(1)+' '+x1+' '+(y1+h1).toFixed(1)+' Z';
+}
+function buildSankey(dec,width){
+var W=Math.max(250,Math.round(isN(width)?width:340)),H=212;
+if(!dec)return emptySvg(W,H,'측정하면 요금제 대비 손실 흐름이 여기에 그려져요');
+var top=34,bot=H-8,avail=bot-top;
+var nodes;
+if(dec.loss<=0){
+nodes=[{label:'실측 체감 속도',value:dec.measured,good:true}];
+}else{
+nodes=dec.items.map(function(it){return{label:it.label,value:it.value,est:true};});
+nodes.push({label:'실측 체감 속도',value:dec.measured,good:true});
+}
+var total=dec.loss<=0?Math.max(dec.measured,1):dec.plan;
+if(dec.loss>0){
+var keep=[],small=0;
+nodes.forEach(function(nd){if(nd.good)return;if(nd.value<total*0.03)small+=nd.value;else keep.push(nd);});
+if(small>0)keep.push({label:'기타 손실',value:small,est:true});
+keep.push(nodes[nodes.length-1]);
+nodes=keep;
+}
+var gap=8,usable=avail-gap*(nodes.length-1),scale=usable/Math.max(total,1);
+var lx=8,lw=8,nx=Math.round(W*0.36),nw=8;
+var o='<rect x="'+lx+'" y="'+top+'" width="'+lw+'" height="'+avail+'" rx="3" fill="var(--slate)"></rect>';
+o+='<text x="'+lx+'" y="20" font-size="10.5" fill="var(--quiet)">요금제 이론치 · '+esc(PLAB[dec.plan]||String(dec.plan))+'</text>';
+var y=top,labelY=top,lY=top;
+nodes.forEach(function(nd,i){
+var h=Math.max(4,nd.value*scale);
+if(i===nodes.length-1)h=Math.max(4,bot-y);
+var fill=nd.good?'var(--accent)':'var(--coral)';
+var op=nd.good?0.72:(0.26+0.1*i);
+o+='<path d="'+ribbon(lx+lw,lY,h,nx,y,h)+'" fill="'+fill+'" opacity="'+op.toFixed(2)+'"><title>'+esc(nd.label)+' '+fmt(nd.value,1)+' Mbps'+((nd.est)?' (추정)':'')+'</title></path>';
+o+='<rect x="'+nx+'" y="'+y.toFixed(1)+'" width="'+nw+'" height="'+h.toFixed(1)+'" rx="3" fill="'+fill+'"><title>'+esc(nd.label)+' '+fmt(nd.value,1)+' Mbps</title></rect>';
+var ty=Math.max(y+Math.min(h/2,10)+3,labelY);
+if(ty>bot-18)ty=Math.max(top+10,bot-18);
+o+='<text x="'+(nx+nw+6)+'" y="'+ty.toFixed(1)+'" font-size="10" fill="var(--quiet)">'+esc(nd.label)+'</text>';
+o+='<text x="'+(nx+nw+6)+'" y="'+(ty+13).toFixed(1)+'" font-size="11" font-weight="700" fill="var(--text)">'+fmt(nd.value,1)+' Mbps'+(nd.est?' · 추정':'')+'</text>';
+labelY=ty+18;
+y+=h+gap;lY+=h;
+});
+if(dec.loss<=0)o+='<text x="'+(W-8)+'" y="'+(H-4)+'" text-anchor="end" font-size="9.5" fill="var(--accent-text)">요금제 목표를 넘어섰어요</text>';
+return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="병목 손실 흐름 다이어그램">'+o+'</svg>';
+}
+function wrapLabel(s){
+s=String(s||'');
+if(s.indexOf(' ')>=0){
+var parts=s.split(' ');
+if(parts.length===2)return parts;
+}
+if(s.length>5){
+var mid=Math.ceil(s.length/2);
+return [s.slice(0,mid),s.slice(mid)];
+}
+return [s];
+}
+function buildWaterfall(wf,width){
+var W=Math.max(250,Math.round(isN(width)?width:340)),H=198;
+if(!wf)return emptySvg(W,H,'측정하면 요금제 대비 증감 원인이 여기에 그려져요');
+var base=wf.plan,steps=wf.steps||[];
+var bars=[{label:'요금제 기준',kind:'base',from:0,to:base,value:base}];
+var level=base;
+steps.forEach(function(s){
+var next=level+s.delta;
+bars.push({label:s.label,kind:'step',from:Math.min(level,next),to:Math.max(level,next),delta:s.delta,level0:level,level1:next});
+level=next;
+});
+bars.push({label:'실측 결과',kind:'final',from:0,to:wf.measured,value:wf.measured});
+var maxV=Math.max(base,wf.measured,level,1),niceMax=niceCeil(maxV);
+var ml=6,mr=6,mt=24,mb=34,plotH=H-mt-mb;
+var slot=(W-ml-mr)/bars.length,bw=Math.min(40,Math.max(16,slot-12));
+function X(i){return ml+slot*i+(slot-bw)/2;}
+function Y(v){return mt+(1-clamp(v/niceMax,0,1))*plotH;}
+var o='<line x1="'+ml+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-mr)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--line)" stroke-width="1"></line>';
+o+='<text x="'+(W-mr)+'" y="12" text-anchor="end" font-size="9.5" fill="var(--quiet)">최대 '+fmtAxis(niceMax)+' Mbps</text>';
+bars.forEach(function(b,i){
+var x=X(i),yT=Y(b.to),yB=Y(b.from),h=Math.max(2,yB-yT);
+var fill=b.kind==='base'?'var(--slate)':b.kind==='final'?'var(--accent)':(b.delta<0?'var(--coral)':'var(--accent)');
+var op=b.kind==='step'?0.78:1;
+o+='<rect x="'+x.toFixed(1)+'" y="'+yT.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" fill="'+fill+'" opacity="'+op+'"><title>'+esc(b.label)+': '+fmt(b.kind==='step'?b.delta:b.value,1)+' Mbps</title></rect>';
+if(b.kind==='step'){
+var txt=(b.delta>0?'+':'')+fmt(b.delta,1);
+var ty=yT-4;
+o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(b.delta<0?'var(--coral)':'var(--accent-text)')+'">'+txt+'</text>';
+}else{
+o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(yT-4).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">'+fmt(b.value,1)+'</text>';
+}
+var lines=wrapLabel(b.label);
+lines.forEach(function(ln,k){
+o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-mb+13+k*11)+'" text-anchor="middle" font-size="9.5" fill="var(--quiet)">'+esc(ln)+'</text>';
+});
+if(i<bars.length-1){
+var connVal=b.kind==='step'?b.level1:b.to;
+var cy=Y(connVal);
+o+='<line x1="'+(x+bw).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+X(i+1).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="var(--faint)" stroke-width="1" stroke-dasharray="2 3"></line>';
+}
+});
+return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="속도 증감 원인 워터폴 차트">'+o+'</svg>';
+}
+function buildHeat(hd){
+var max=0;
+hd.cells.forEach(function(row){row.forEach(function(v){if(isN(v)&&v>max)max=v;});});
+if(max<=0)max=1;
+var best=null;
+hd.cells.forEach(function(row,r){row.forEach(function(v,c){if(isN(v)&&(!best||v>best.v))best={r:r,c:c,v:v};});});
+var o='<div class="heat" role="img" aria-label="요일 시간대별 속도 히트맵">';
+o+='<span></span>';
+DAYS.forEach(function(d){o+='<span class="hh">'+d+'</span>';});
+hd.cells.forEach(function(row,r){
+o+='<span class="hb">'+BANDS[r]+'</span>';
+row.forEach(function(v,c){
+if(!isN(v)){o+='<span class="hcell none" title="기록 없음">·</span>';return;}
+var lv=Math.min(4,Math.floor(v/max*4.999));
+var cls='hcell h'+lv+((best&&best.r===r&&best.c===c)?' best':'');
+o+='<span class="'+cls+'" title="'+DAYS[c]+'요일 '+BANDS[r]+' · '+fmt(v,1)+' Mbps">'+Math.round(v)+'</span>';
+});
+});
+o+='</div>';
+return o;
+}
+function buildUse(scores){
+var o='';
+scores.forEach(function(s){
+o+='<div class="use-row"><span class="use-lbl">'+esc(s.label)+'</span>';
+if(s.score==null){o+='<div class="use-track"></div><span class="use-val">—</span></div>';return;}
+var w=Math.min(100,Math.abs(s.score))/2;
+var pos=s.score>=0;
+o+='<div class="use-track"><span class="use-fill '+(pos?'pos':'neg')+'" style="width:'+w.toFixed(1)+'%"></span></div>';
+o+='<span class="use-val '+(pos?'pos':'neg')+'">'+(pos?'+':'−')+Math.abs(s.score)+'</span></div>';
+});
+return o;
+}
+function buildScatter(r,hist,width){
+var W=Math.max(280,Math.round(isN(width)?width:440)),H=232;
+var ml=32,mr=12,mt=14,mb=26;
+var xmin=1,xmax=3000,ymax=150;
+function X(v){var x=clamp(v,xmin,xmax);return ml+(Math.log10(x)/Math.log10(xmax))*(W-ml-mr);}
+function Y(p){return mt+clamp(p,0,ymax)/ymax*(H-mt-mb);}
+var o='';
+[10,100,500,1000,2500].forEach(function(v){
+var x=X(v);
+o+='<line x1="'+x.toFixed(1)+'" y1="'+mt+'" x2="'+x.toFixed(1)+'" y2="'+(H-mb)+'" stroke="var(--track)" stroke-width="1"></line>';
+o+='<text x="'+x.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="var(--quiet)">'+(v>=1000?(v/1000)+'G':v+'M')+'</text>';
+});
+[0,30,60,100,150].forEach(function(p){
+var y=Y(p);
+o+='<line x1="'+ml+'" y1="'+y.toFixed(1)+'" x2="'+(W-mr)+'" y2="'+y.toFixed(1)+'" stroke="var(--track)" stroke-width="1"></line>';
+o+='<text x="'+(ml-4)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end" font-size="9" fill="var(--quiet)">'+p+'</text>';
+});
+var qx=X(100),qy=Y(30);
+o+='<line x1="'+qx.toFixed(1)+'" y1="'+mt+'" x2="'+qx.toFixed(1)+'" y2="'+(H-mb)+'" stroke="var(--faint)" stroke-width="1" stroke-dasharray="3 3"></line>';
+o+='<line x1="'+ml+'" y1="'+qy.toFixed(1)+'" x2="'+(W-mr)+'" y2="'+qy.toFixed(1)+'" stroke="var(--faint)" stroke-width="1" stroke-dasharray="3 3"></line>';
+o+='<text x="'+(W-mr-4)+'" y="'+(mt+11)+'" text-anchor="end" font-size="9.5" fill="var(--accent-text)">고속·저지연</text>';
+o+='<text x="'+(ml+4)+'" y="'+(mt+11)+'" font-size="9.5" fill="var(--faint)">저속·저지연</text>';
+o+='<text x="'+(W-mr-4)+'" y="'+(H-mb-5)+'" text-anchor="end" font-size="9.5" fill="var(--faint)">고속·고지연</text>';
+o+='<text x="'+(ml+4)+'" y="'+(H-mb-5)+'" font-size="9.5" fill="var(--faint)">저속·고지연</text>';
+var refs=[{l:'100M 평균(예시)',d:88,p:18},{l:'500M 평균(예시)',d:430,p:14},{l:'1G 평균(예시)',d:840,p:12}];
+refs.forEach(function(rf){
+var x=X(rf.d),y=Y(rf.p);
+o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" fill="none" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="2 2"><title>'+rf.l+': '+rf.d+' Mbps · '+rf.p+' ms</title></circle>';
+o+='<text x="'+(x+6).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" font-size="8.5" fill="var(--faint)">'+rf.l.replace(' 평균(예시)','')+'</text>';
+});
+(hist||[]).forEach(function(e){
+if(!isN(e.down)||!isN(e.ping))return;
+if(r&&e.id===r.id)return;
+var x=X(e.down),y=Y(e.ping);
+o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="var(--slate)" opacity=".55"><title>'+fmtDT(e.ts)+' · '+fmt(e.down,1)+' Mbps · '+fmt(e.ping,1)+' ms</title></circle>';
+});
+if(r&&isN(r.down)&&isN(r.ping)){
+var cx=X(r.down),cy=Y(r.ping);
+o+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="2"><title>현재 측정: '+fmt(r.down,1)+' Mbps · '+fmt(r.ping,1)+' ms</title></circle>';
+var lab='지금 '+Math.round(r.down)+'M · '+fmt(r.ping,1)+'ms';
+var right=cx<W*0.62;
+o+='<text x="'+(right?cx+10:cx-10).toFixed(1)+'" y="'+(cy+3.5).toFixed(1)+'" text-anchor="'+(right?'start':'end')+'" font-size="10" font-weight="700" fill="var(--accent-text)">'+lab+'</text>';
+}
+if(!r)o+='<text x="'+(W/2).toFixed(1)+'" y="'+(mt+30)+'" text-anchor="middle" font-size="10.5" fill="var(--faint)">측정하면 내 위치가 이 사분면에 표시돼요</text>';
+return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="속도와 지연 효율 사분면 산점도">'+o+'</svg>';
+}
+function sparkline(vals,cls,dot){
+var a=(vals||[]).filter(isN).slice(-24);
+if(!a.length)return '<svg class="kpi-mini" viewBox="0 0 68 24" aria-hidden="true"><line x1="2" y1="21" x2="66" y2="21" stroke="var(--track)" stroke-width="1"/></svg>';
+var mx=Math.max.apply(null,a),mn=Math.min.apply(null,a);if(mx<=0)mx=1;
+var lo=mn>0?Math.min(mn*0.9,mx*0.5):0;
+var W=68,H=24,n=a.length;
+var pts='';
+for(var i=0;i<n;i++){var x=n===1?W/2:3+i/(n-1)*(W-6);var y=H-3-((a[i]-lo)/Math.max(mx-lo,0.001))*(H-7);pts+=x.toFixed(1)+','+y.toFixed(1)+' ';}
+var o='<polyline class="'+cls+'" points="'+pts.trim()+'"></polyline>';
+var li=n-1,lx=n===1?W/2:3+li/(n-1)*(W-6),ly=H-3-((a[li]-lo)/Math.max(mx-lo,0.001))*(H-7);
+o+='<circle class="'+dot+'" cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="2.2"></circle>';
+return '<svg class="kpi-mini" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+o+'</svg>';
+}
+function twoBars(cur,prev){
+var mx=Math.max(isN(cur)?cur:0,isN(prev)?prev:0,0.001);
+var hp=isN(prev)?Math.max(2,prev/mx*19):2, hc=isN(cur)?Math.max(2,cur/mx*19):2;
+return '<svg class="kpi-mini" viewBox="0 0 68 24" aria-hidden="true"><rect x="20" y="'+(21-hp).toFixed(1)+'" width="11" height="'+hp.toFixed(1)+'" rx="2.5" fill="var(--slate)" opacity=".55"></rect><rect x="37" y="'+(21-hc).toFixed(1)+'" width="11" height="'+hc.toFixed(1)+'" rx="2.5" fill="var(--accent)"></rect></svg>';
+}
+function jitterBars(pings){
+var a=(pings||[]).filter(isN);
+if(a.length<2)return '<svg class="kpi-mini" viewBox="0 0 68 24" aria-hidden="true"><line x1="2" y1="21" x2="66" y2="21" stroke="var(--track)" stroke-width="1"/></svg>';
+var d=[];for(var i=1;i<a.length;i++)d.push(Math.abs(a[i]-a[i-1]));
+var mx=Math.max.apply(null,d)||1,n=Math.min(d.length,12);
+var o='',bw=Math.max(2,Math.floor(64/n)-1);
+for(var j=0;j<n;j++){var v=d[d.length-n+j]||0,h=Math.max(1.5,v/mx*19);var x=2+j*(bw+1);o+='<rect x="'+x+'" y="'+(21-h).toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="1.5" fill="var(--coral)" opacity=".7"></rect>';}
+return '<svg class="kpi-mini" viewBox="0 0 68 24" aria-hidden="true">'+o+'</svg>';
+}
+function kpiHTML(o){
+var dc=o.dtone==='good'?' good':o.dtone==='bad'?' bad':'';
+return '<div class="kpi"><div class="kpi-top"><span>'+esc(o.label)+'</span></div><div class="kpi-val"><span class="n">'+o.val+'</span><span class="u">'+o.unit+'</span></div><div class="kpi-bottom"><span class="kpi-delta'+dc+'">'+esc(o.delta)+'</span>'+o.mini+'</div></div>';
+}
+function achHTML(ach){
+if(!ach){
+var o0='';
+['다운로드','업로드','핑 안정성','지터 안정성','버퍼블로트'].forEach(function(l){
+o0+='<div class="ach-row"><span class="ach-lbl">'+l+'</span><div class="ach-track"><span class="ach-line" style="left:50%"></span></div><span class="ach-val">—</span></div>';
+});
+return o0;
+}
+var o='',sc=ach.scaleMax,lp=clamp(100/sc*100,0,100).toFixed(1)+'%';
+ach.items.forEach(function(it){
+var low=it.key===ach.lowKey,under=it.ach!=null&&it.ach<100;
+var w=it.ach==null?0:clamp(it.ach/sc*100,0,100);
+o+='<div class="ach-row'+(low?' low':'')+(under?' under':'')+'"><span class="ach-lbl">'+it.label+'</span>'+
+'<div class="ach-track"><span class="ach-fill" style="width:'+w.toFixed(1)+'%"></span><span class="ach-line" style="left:'+lp+'"></span></div>'+
+'<span class="ach-val">'+(it.ach==null?'—':Math.round(it.ach)+'%')+'</span></div>';
+});
+o+='<div class="ach-foot"><span>0%</span><span>'+fmtAxis(sc)+'% 기준</span></div>';
+return o;
+}
+function gradeCardHTML(key,g){
+var m=META[key],gg=g&&g.g?g.g:'—',v=g&&g.v?g.v:'측정하면 등급이 표시돼요.';
+return '<div class="gcard"><div class="gcard-head"><div><div class="gcard-title">'+m.t+'</div><div class="gcard-sub">'+m.s+'</div></div><span class="grade '+gCls(gg)+'" aria-label="등급 '+gg+'">'+gg+'</span></div><p class="g-verdict">'+esc(v)+'</p><p class="g-crit">'+m.c+'</p></div>';
+}
+function histRowHTML(e,maxD,maxU){
+var ov=e&&e.grades&&e.grades.overall?e.grades.overall:'—',dm=e&&e.mode==='demo';
+var wd=isN(e.down)&&maxD>0?clamp(e.down/maxD*100,0,100):0,wu=isN(e.up)&&maxU>0?clamp(e.up/maxU*100,0,100):0;
+return '<div class="h-row"><div class="h-top"><span class="h-time">'+fmtDT(e.ts)+'</span><span class="tag '+(dm?'demo':'real')+'">'+(dm?'데모':'실측')+'</span><span class="grade '+gCls(ov)+'">'+ov+'</span></div>'+
+'<div class="h-stats"><div class="h-stat"><span class="k">다운 Mbps</span><span class="v">'+fmt(e.down,1)+'</span></div><div class="h-stat"><span class="k">업 Mbps</span><span class="v">'+fmt(e.up,1)+'</span></div><div class="h-stat"><span class="k">핑 ms</span><span class="v">'+fmt(e.ping,1)+'</span></div><div class="h-stat"><span class="k">지터 ms</span><span class="v">'+fmt(e.jitter,1)+'</span></div></div>'+
+'<div class="h-bars" aria-hidden="true"><div class="h-bar"><span style="width:'+wd.toFixed(1)+'%"></span></div><div class="h-bar up"><span style="width:'+wu.toFixed(1)+'%"></span></div></div></div>';
+}
+
+/* ==================== 9. app state ==================== */
+var app={phase:'idle',runMode:null,run:null,result:null,prev:null,error:null,errorPhase:null,history:[],engine:null,store:null,plan:500,view:'detail',w:{}};
+function $(id){return document.getElementById(id);}
+function runPhase(p){return p==='ping'||p==='download'||p==='upload';}
+function lastS(a){return(a&&a.length)?a[a.length-1]:null;}
+function cw(id,fb){var el=$(id);var w=el&&el.clientWidth?Math.round(el.clientWidth):0;return w>80?w:(app.w[id]||fb||340);}
+function keepW(id,w){if(w>80)app.w[id]=w;}
+
+function renderPlanChips(){
+var h='';
+PLANS.forEach(function(p){h+='<button class="chip'+(p===app.plan?' on':'')+'" type="button" data-plan="'+p+'" aria-pressed="'+(p===app.plan?'true':'false')+'">'+PLAB[p]+'</button>';});
+$('planChips').innerHTML=h;$('planChips2').innerHTML=h;
+$('planLabel').textContent=PLAB[app.plan];
+$('hdrSub').title='기준 요금제 '+PLAB[app.plan];
+$('sumPlanHint').textContent=PLAB[app.plan]+' 기준';
+}
+function renderGauge(){
+var phase=app.phase,hero=$('gaugeCard'),res=app.result,run=app.run;
+hero.setAttribute('data-phase',phase);
+$('gaugePhase').textContent=PH[phase]||'대기';
+var mode=null;
+if(runPhase(phase)||phase==='error')mode=app.runMode;else if(res)mode=res.mode;
+var mt=$('gaugeMode');
+if(mode){mt.hidden=false;mt.textContent=mode==='demo'?'시뮬레이션':'실측';mt.className='tag mode'+(mode==='demo'?' demo':'');}else mt.hidden=true;
+var val=null,unit='Mbps',sc='speed',sub='측정 준비';
+if(phase==='ping'){var ps=(run&&run.pings)||[];val=ps.length?ps[ps.length-1]:null;unit='ms';sc='ping';sub=ps.length?'핑 측정 중 · 응답 시간':'핑 측정 중';}
+else if(phase==='download'||phase==='upload'){val=lastS(phase==='download'?(run&&run.dSamp):(run&&run.uSamp));sub=phase==='download'?'다운로드 측정 중':'업로드 측정 중';}
+else if(phase==='error'){if(res){val=res.down;sub='측정 실패 · 마지막 성공 값';}else sub='측정 실패';}
+else if(res){val=res.down;sub=(phase==='done'?'다운로드 완료 · ':'마지막 저장 결과 · ')+'종합 '+res.grades.overall;}
+$('gaugeValue').textContent=val==null?'—':fmt(val,1);
+$('gaugeUnit').textContent=val==null?'':unit;
+$('gaugeSub').textContent=sub;
+$('gaugeArc').style.strokeDashoffset=String((100-gFrac(sc,val)*100).toFixed(2));
+$('ticksSpeed').style.display=sc==='speed'?'':'none';
+$('ticksPing').style.display=sc==='ping'?'':'none';
+var els=document.querySelectorAll('.step'),cur=STEP[phase];
+for(var i=0;i<els.length;i++){
+var el=els[i];el.classList.remove('done','cur','fail');
+if(phase==='done'){el.classList.add('done');continue;}
+if(phase==='error'){var fp=STEP[app.errorPhase];if(fp!=null){if(i<fp)el.classList.add('done');else if(i===fp)el.classList.add('fail');}continue;}
+if(cur==null)continue;
+if(i<cur)el.classList.add('done');else if(i===cur)el.classList.add('cur');
+}
+var rg=runPhase(phase);
+$('btnStart').disabled=rg&&app.runMode==='real';
+$('btnStartLabel').textContent=(rg&&app.runMode==='real')?'측정 중…':'측정 시작';
+$('btnDemo').disabled=rg&&app.runMode==='demo';
+$('btnDemo').textContent=(rg&&app.runMode==='demo')?'데모 실행 중…':'데모 미리보기';
+}
+function renderLeftKpis(){
+var running=runPhase(app.phase),res=app.result,run=app.run||{};
+var v={down:null,up:null,ping:null,jitter:null},dlt=null,dArr=[],pArr=[],uArr=[];
+var prevForBars=res;
+if(running){
+v.down=app.phase==='download'?lastS(run.dSamp):null;
+v.up=app.phase==='upload'?lastS(run.uSamp):null;
+v.ping=(run.pings&&run.pings.length)?rd(lastS(run.pings),1):null;
+v.jitter=(run.pings&&run.pings.length>=2)?rd(jitterOf(run.pings),1):null;
+dArr=(run.dSamp||[]).map(function(x){return isN(x)?x:null;});
+uArr=(run.uSamp||[]).map(function(x){return isN(x)?x:null;});
+pArr=(run.pings||[]).map(function(x){return isN(x)?x:null;});
+}else if(res){
+v={down:res.down,up:res.up,ping:res.ping,jitter:res.jitter};
+dlt=res.delta||null;dArr=res.d||[];uArr=res.u||[];pArr=res.p||[];
+}
+function dText(k){
+if(running)return{text:'측정 중…',tone:'quiet'};
+if(!res)return{text:'측정 전',tone:'quiet'};
+var d=dlt&&dlt[k];if(!d)return{text:'첫 측정',tone:'quiet'};
+return{text:(d.hasPrev?'직전 대비 ':'')+d.text,tone:d.tone||'quiet'};
+}
+var prevUp=running?(res&&isN(res.up)?res.up:null):(app.prev&&isN(app.prev.up)?app.prev.up:null);
+var cards=[
+{label:'다운로드 Mbps',v:v.down,unit:'Mbps',delta:dText('down'),mini:sparkline(dArr,'ln-d','dt-d')},
+{label:'업로드 Mbps',v:v.up,unit:'Mbps',delta:dText('up'),mini:twoBars(running?v.up:(res?res.up:null),prevUp)},
+{label:'핑 ms',v:v.ping,unit:'ms',delta:dText('ping'),mini:sparkline(pArr,'ln-p','dt-p')},
+{label:'지터 ms',v:v.jitter,unit:'ms',delta:dText('jitter'),mini:jitterBars(pArr)}
+];
+var h='';
+cards.forEach(function(c){h+=kpiHTML({label:c.label,val:fmt(c.v,1),unit:c.unit,delta:c.delta.text,dtone:c.delta.tone,mini:c.mini});});
+$('kpiGrid').innerHTML=h;
+}
+function renderLiveChart(){
+var running=runPhase(app.phase),res=app.result,run=app.run;
+var d={down:[],up:[],ping:[]};
+if(running&&run){d.down=(run.dSamp||[]).slice();d.up=(run.uSamp||[]).slice();if(app.phase==='ping')d.ping=(run.pings||[]).slice();}
+else if(res){d.down=res.d||[];d.up=res.u||[];d.ping=[];}
+var w=Math.round($('liveChart').clientWidth||0);if(w>80)app.w.liveChart=w;else w=app.w.liveChart||300;
+$('liveChart').innerHTML=buildTrend(d,w,108,true);
+$('liveHint').textContent=running?(app.phase==='ping'?'핑 ms':'Mbps'):'Mbps · 최근 결과';
+}
+function renderDemoNote(){
+var showing=(runPhase(app.phase)&&app.runMode==='demo')||(!runPhase(app.phase)&&app.result&&app.result.mode==='demo');
+$('demoNote').hidden=!showing;
+}
+function renderError(){
+var b=$('errorBanner');
+if(!app.error){b.hidden=true;return;}
+b.hidden=false;
+$('errTitle').textContent=app.error.title||'측정에 실패했어요';
+$('errDetail').textContent=app.error.detail||'';
+$('btnRetry').hidden=app.error.kind==='abort';
+}
+function renderAnalysis(){
+var res=app.result,plan=app.plan,hist=app.history;
+// summary
+var sl=summaryLines(res,plan),ul='';
+sl.lines.forEach(function(t){ul+='<li>'+esc(t)+'</li>';});
+$('sumList').innerHTML=ul;
+var metN=0,metH='';
+['game','stream','meet','file'].forEach(function(k){
+var g=res&&res.grades&&res.grades[k]?res.grades[k].g:null;
+var ok=g==='S'||g==='A';if(ok)metN++;
+metH+='<span class="met-dot'+(ok?'':' off')+'"></span>';
+});
+$('metCount').textContent=res?metN+'/4':'—';
+$('metDots').innerHTML=metH;
+$('sumWhy').textContent=whySentence(res,plan);
+
+// achievement
+var ach=achievement(res,plan);
+$('achBars').innerHTML=achHTML(ach);
+
+// grades
+var gh='',keys=['game','stream','meet','file'];
+keys.forEach(function(k){gh+=gradeCardHTML(k,res&&res.grades?res.grades[k]:null);});
+$('gradeGrid').innerHTML=gh;
+$('gradeHint').textContent=res?(res.mode==='demo'?'시뮬레이션 결과 기준':'실측 결과 기준'):'측정하면 채워져요';
+
+// trend
+var trendData={down:[],up:[],ping:[]},trendTitle='샘플링 구간별 추이';
+if(res){
+if((res.d&&res.d.length)||(res.u&&res.u.length)){trendData={down:res.d||[],up:res.u||[],ping:res.p||[]};trendTitle=res.d&&res.d.length?'샘플링 구간별 추이':'최근 측정 회차별 추이';}
+else{
+var runs=hist.filter(function(e){return e.mode===res.mode;}).slice().sort(function(a,b){return a.ts-b.ts;}).slice(-10);
+trendData={down:runs.map(function(e){return e.down;}),up:runs.map(function(e){return e.up;}),ping:runs.map(function(e){return e.ping;}),labels:runs.map(function(e){return fmtDT(e.ts).slice(0,5);})};
+trendTitle='최근 측정 회차별 추이';
+}
+}
+$('trendTitle').textContent=trendTitle;
+var wTrend=cw('chartTrend',340);keepW('chartTrend',wTrend);
+$('chartTrend').innerHTML=buildTrend(trendData,wTrend,200,false);
+
+// delta vs prev
+var prev=app.prev;
+var wD=cw('chartDelta',340);keepW('chartDelta',wD);
+$('chartDelta').innerHTML=buildDelta(res,prev,wD);
+
+// sankey
+var dec=decompose(res,plan);
+var wS=cw('chartSankey',340);keepW('chartSankey',wS);
+$('chartSankey').innerHTML=buildSankey(dec,wS);
+
+// waterfall
+var wf=waterfallData(res,plan);
+var wW=cw('chartWaterfall',340);keepW('chartWaterfall',wW);
+$('chartWaterfall').innerHTML=buildWaterfall(wf,wW);
+
+// heatmap
+var hd=heatData(hist);
+$('chartHeat').innerHTML=buildHeat(hd);
+var ht=$('heatTag');
+if(hd.isDemo){ht.textContent='데모 예시';ht.className='tag demo';$('heatNote').textContent='실측 기록이 3건 이상 쌓이면 내 기록으로 바뀌어요 (현재 실측 '+hd.n+'건).';}
+else{ht.textContent='실측 '+hd.n+'건';ht.className='tag real';$('heatNote').textContent='저장된 실측 기록의 요일·시간대 평균 다운로드 속도예요 (기록 없는 칸은 ·).';}
+
+// use bars
+$('chartUse').innerHTML=buildUse(useScores(res));
+$('useNote').textContent=res?(res.mode==='demo'?'시뮬레이션 기준':'실측 기준'):'측정하면 표시돼요';
+
+// scatter
+var wSc=cw('chartScatter',440);keepW('chartScatter',wSc);
+$('chartScatter').innerHTML=buildScatter(res,hist,wSc);
+
+// why
+$('whyText').textContent=whySentence(res,plan);
+
+// history
+var box=$('historyList'),empty=$('historyEmpty'),btn=$('btnClear');
+if(!hist.length){box.innerHTML='';empty.hidden=false;btn.disabled=true;}
+else{
+empty.hidden=true;btn.disabled=false;
+var mD=1,mU=1;
+hist.forEach(function(e){if(isN(e.down)&&e.down>mD)mD=e.down;if(isN(e.up)&&e.up>mU)mU=e.up;});
+var hh='';hist.forEach(function(e){hh+=histRowHTML(e,mD,mU);});
+box.innerHTML=hh;
+}
+}
+function renderLive(){renderPlanChips();renderDemoNote();renderError();renderGauge();renderLeftKpis();renderLiveChart();}
+function renderAll(){renderLive();renderAnalysis();}
+
+function applyTheme(t){
+var th=t==='dark'?'dark':'light';
+document.documentElement.setAttribute('data-theme',th);
+$('tLight').setAttribute('aria-pressed',th==='light'?'true':'false');
+$('tDark').setAttribute('aria-pressed',th==='dark'?'true':'false');
+$('tLight').classList.toggle('on',th==='light');$('tDark').classList.toggle('on',th==='dark');
+try{localStorage.setItem(TK,th);}catch(e){}
+}
+function applyView(v){
+app.view=v==='summary'?'summary':'detail';
+var rp=$('rightPanel');rp.className='right '+app.view;
+$('vSummary').setAttribute('aria-pressed',app.view==='summary'?'true':'false');
+$('vDetail').setAttribute('aria-pressed',app.view==='detail'?'true':'false');
+$('vSummary').classList.toggle('on',app.view==='summary');
+$('vDetail').classList.toggle('on',app.view==='detail');
+try{sessionStorage.setItem(VK,app.view);}catch(e){}
+renderAnalysis();
+}
+function setPlan(p){
+var n=Number(p);if(PLANS.indexOf(n)<0)return;
+app.plan=n;try{localStorage.setItem(PK,String(n));}catch(e){}
+renderPlanChips();renderAnalysis();
+}
+function startRun(mode){
+if(!app.engine)return;
+app.error=null;app.errorPhase=null;app.runMode=mode;app.run=null;app.phase='ping';
+renderDemoNote();renderError();renderGauge();
+app.engine.run(mode);
+}
+function boot(){
+var st;try{st=window.localStorage;}catch(e){st=null;}
+if(!st){var mem={};st={getItem:function(k){return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null;},setItem:function(k,v){mem[k]=String(v);},removeItem:function(k){delete mem[k];}};}
+app.store=createStore(st);
+try{var sv=Number(st.getItem(PK));if(PLANS.indexOf(sv)>=0)app.plan=sv;}catch(e){}
+try{var vv=sessionStorage.getItem(VK);if(vv==='summary'||vv==='detail')app.view=vv;}catch(e){}
+app.history=app.store.list();
+var last=app.store.getLast(),lr=null;
+if(last.real&&last.demo)lr=last.real.ts>=last.demo.ts?last.real:last.demo;else lr=last.real||last.demo;
+app.result=lr;app.prev=findPrev(app.history,lr);
+app.phase='idle';
+
+var sched={now:function(){return(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();},sleep:function(ms){return new Promise(function(r){setTimeout(r,ms);});}};
+app.engine=createEngine({
+scheduler:sched,
+transportFactory:function(mode,sc){return mode==='real'?realTransport():demoTransport(sc);},
+onUpdate:function(info){app.phase=info.phase;app.run=info.run;app.runMode=info.mode;renderDemoNote();renderGauge();renderLeftKpis();renderLiveChart();},
+onResult:function(result,runData){
+var prev=findPrev(app.history,result);
+result.delta=computeDelta(result,prev);
+var saved=app.store.add(result);
+app.store.setLast(result.mode,result);
+app.history=app.store.list();
+app.result=saved||result;app.result.delta=result.delta;app.prev=prev;
+app.run=runData;app.runMode=result.mode;app.phase='done';app.error=null;app.errorPhase=null;
+renderAll();
+},
+onError:function(info,err,phase){
+app.phase='error';app.error=info;app.errorPhase=phase;app.run=null;
+renderDemoNote();renderError();renderGauge();renderLeftKpis();renderLiveChart();
+}
+});
+
+var th=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+applyTheme(th);
+applyView(app.view);
+renderAll();
+
+$('tLight').addEventListener('click',function(){applyTheme('light');});
+$('tDark').addEventListener('click',function(){applyTheme('dark');});
+$('vSummary').addEventListener('click',function(){applyView('summary');});
+$('vDetail').addEventListener('click',function(){applyView('detail');});
+function chipClick(ev){var t=ev.target.closest?ev.target.closest('.chip'):null;if(t)setPlan(t.getAttribute('data-plan'));}
+$('planChips').addEventListener('click',chipClick);
+$('planChips2').addEventListener('click',chipClick);
+$('btnStart').addEventListener('click',function(){startRun('real');});
+$('btnDemo').addEventListener('click',function(){startRun('demo');});
+$('btnRetry').addEventListener('click',function(){startRun(app.runMode==='demo'?'demo':'real');});
+$('btnErrDemo').addEventListener('click',function(){startRun('demo');});
+$('btnErrClose').addEventListener('click',function(){app.error=null;if(app.phase==='error')app.phase=app.result?'done':'idle';renderError();renderGauge();renderLeftKpis();});
+var heads=document.querySelectorAll('.chk-head');
+for(var i=0;i<heads.length;i++)heads[i].addEventListener('click',function(){
+var ex=this.getAttribute('aria-expanded')==='true';
+this.setAttribute('aria-expanded',ex?'false':'true');
+var pnl=document.getElementById(this.getAttribute('aria-controls'));
+if(pnl)pnl.hidden=ex;
+});
+var cc=$('clearConfirm');
+$('btnClear').addEventListener('click',function(){$('btnClear').hidden=true;cc.hidden=false;});
+$('btnClearNo').addEventListener('click',function(){cc.hidden=true;$('btnClear').hidden=false;});
+$('btnClearYes').addEventListener('click',function(){
+app.store.clear();app.history=[];app.result=null;app.prev=null;app.run=null;app.phase='idle';app.error=null;app.errorPhase=null;
+cc.hidden=true;$('btnClear').hidden=false;
+renderAll();
+});
+var rt=null;
+window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){renderLiveChart();renderAnalysis();},150);});
+}
+
+globalThis.__NETDIAG__={isN:isN,rd:rd,fmt:fmt,median:median,jitterOf:jitterOf,gFrac:gFrac,niceCeil:niceCeil,fmtDT:fmtDT,
+gradeGame:gradeGame,gradeStream:gradeStream,gradeMeet:gradeMeet,gradeFile:gradeFile,gradeBuf:gradeBuf,overallGrade:overallGrade,gCls:gCls,deltaInfo:deltaInfo,computeDelta:computeDelta,
+achievement:achievement,decompose:decompose,waterfallData:waterfallData,summaryLines:summaryLines,whySentence:whySentence,useScores:useScores,heatData:heatData,nextAction:nextAction,
+computeResult:computeResult,sanEntry:sanEntry,createStore:createStore,findPrev:findPrev,classifyError:classifyError,
+createEngine:createEngine,demoTransport:demoTransport,
+buildTrend:buildTrend,buildDelta:buildDelta,buildSankey:buildSankey,buildWaterfall:buildWaterfall,buildHeat:buildHeat,buildUse:buildUse,buildScatter:buildScatter,
+kpiHTML:kpiHTML,achHTML:achHTML,gradeCardHTML:gradeCardHTML,histRowHTML:histRowHTML,sparkline:sparkline,twoBars:twoBars,jitterBars:jitterBars};
+
+if(typeof document!=='undefined'&&document.getElementById)boot();
+})();
+</script>
+</body>
+</html>

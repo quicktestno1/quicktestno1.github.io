@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>인터넷 속도 가이드 — QuickTestNo1</title>
+<meta name="description" content="요금제별 정상 속도 기준(100M·500M·1G), 핑·지터·버퍼블로트 의미, 인터넷이 느릴 때 자가 점검 체크리스트를 정리한 QuickTestNo1 가이드.">
+<link rel="canonical" href="https://quicktestno1.github.io/guide.html">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인터넷 속도 가이드 — QuickTestNo1">
+<meta property="og:description" content="요금제별 정상 속도 기준(100M·500M·1G), 핑·지터·버퍼블로트 의미, 인터넷이 느릴 때 자가 점검 체크리스트를 정리한 QuickTestNo1 가이드.">
+<meta property="og:url" content="https://quicktestno1.github.io/guide.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script>
+(function(){try{var t=localStorage.getItem('netdiag.theme.v1');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF; --r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:var(--accent-text)}
+.wrap{max-width:780px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 16px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-.02em;padding:6px 2px}
+.brand:hover{color:var(--accent-text)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:13px}
+.topbar nav a{color:var(--quiet);text-decoration:none;padding:6px 9px;border-radius:9px;display:inline-flex;align-items:center;min-height:34px}
+.topbar nav a:hover{background:var(--fill);color:var(--text)}
+.topbar nav a[aria-current="page"]{color:var(--accent-text);background:var(--accent-soft);font-weight:700}
+.brand:focus-visible,.topbar nav a:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--quiet);margin:0 0 14px;font-size:14.5px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:28px 0 8px;padding-top:4px}
+h2:first-of-type{margin-top:16px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--quiet);font-weight:700;font-size:12.5px;background:var(--fill)}
+td b{font-weight:700}
+.note{font-size:12.5px;color:var(--quiet);line-height:1.6}
+.callout{background:var(--accent-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+.callout b{font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:6px}
+.cta-row{margin:16px 0 4px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--key);color:var(--on-key);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 15px;font-size:14px}
+.cta:hover{opacity:.9}
+bt, .fine{font-size:12px;color:var(--faint)}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+@media (max-width:480px){
+h1{font-size:21px}
+main.doc{padding:16px 14px 12px}
+body{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="./">QuickTestNo1</a>
+<nav aria-label="사이트 메뉴">
+<a href="./">측정</a>
+<a href="guide.html" aria-current="page">가이드</a>
+<a href="about.html">소개</a>
+<a href="privacy.html">개인정보처리방침</a>
+</nav>
+</header>
+<main class="doc">
+<h1>인터넷 속도 가이드</h1>
+<p class="lead">측정 결과를 어떻게 읽어야 할지, 요금제별 정상 기준과 핑·지터·버퍼블로트의 의미, 느릴 때 스스로 점검하는 순서를 짧게 정리했습니다.</p>
+<ul class="toc">
+<li><a href="#plan">① 요금제별 정상 속도 기준</a></li>
+<li><a href="#ping">② 핑·지터·버퍼블로트란?</a></li>
+<li><a href="#check">③ 느릴 때 자가 점검 체크리스트</a></li>
+</ul>
+
+<h2 id="plan">① 요금제별 정상 속도 기준 (100M · 500M · 1G)</h2>
+<p>인터넷 요금제에 적힌 숫자는 <b>이론상 최대 속도</b>입니다. 실제 측정값은 유선인지 Wi‑Fi인지, 공유기와 기기의 규격, 접속 대역(2.4GHz/5GHz/6GHz), 거리와 벽, 그리고 측정 서버까지의 경로에 따라 달라집니다. 아래 표는 일반적인 가정용 회선에서 “정상으로 볼 수 있는 범위”의 기준입니다.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>요금제</th><th>유선(LAN) 정상 범위</th><th>Wi‑Fi 5GHz 정상 범위</th><th>이보다 낮으면 점검</th></tr></thead>
+<tbody>
+<tr><td><b>100M</b></td><td>90 ~ 100 Mbps</td><td>70 ~ 95 Mbps</td><td>60 Mbps 미만</td></tr>
+<tr><td><b>500M</b></td><td>450 ~ 500 Mbps</td><td>200 ~ 450 Mbps</td><td>150 Mbps 미만</td></tr>
+<tr><td><b>1G</b></td><td>800 ~ 940 Mbps</td><td>300 ~ 600 Mbps</td><td>250 Mbps 미만</td></tr>
+<tr><td><b>2.5G</b></td><td>1.5 ~ 2.3 Gbps</td><td>400 ~ 900 Mbps</td><td>300 Mbps 미만</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">* 표의 범위는 참고용 일반 기준입니다. 2.4GHz Wi‑Fi는 100 Mbps 이하로 나오기 쉬우며, 기기·공유기가 Wi‑Fi 5(11ac) 이하이거나 안테나 수가 적으면 5GHz에서도 수치가 낮게 나옵니다.</p>
+<h3>알아 두면 좋은 점</h3>
+<ul>
+<li><b>1G 요금제의 유선 최대는 약 940 Mbps</b>입니다. 1Gbps 이더넷 포트의 실제 처리량 한계 때문이며, 940 Mbps 전후라면 정상입니다. 그 이상을 보려면 공유기 WAN/LAN 포트와 랜카드가 2.5G 이상이어야 합니다.</li>
+<li><b>업로드 속도는 요금제·통신사·지역에 따라 다릅니다.</b> 최근 광가입자 회선은 대칭형(다운로드와 업로드가 비슷)이 많지만, 일부 상품은 업로드가 다운로드보다 낮습니다.</li>
+<li><b>QuickTestNo1은 글로벌 CDN(Cloudflare) 기준으로 측정</b>합니다. 국내에 서버를 둔 속도 측정 사이트보다 낮게 보일 수 있고, 해외망 경로·시간대에 따라 변동이 있습니다. 국내 서비스 이용이 빠른데 여기서 낮게 나온다면 해외 경로의 특성일 수 있습니다.</li>
+<li><b>측정은 유선으로 먼저</b> 해 보세요. 공유기를 거치지 않거나 LAN 케이블로 연결했을 때 정상이라면, 문제는 회선이 아니라 Wi‑Fi 구간(공유기 위치·대역·간섭)에 있을 가능성이 큽니다.</li>
+</ul>
+
+<h2 id="ping">② 핑·지터·버퍼블로트란?</h2>
+<p>속도(다운로드·업로드)는 “한 번에 얼마나 많이” 보내는지를 뜻하고, 핑·지터·버퍼블로트는 “얼마나 빠르고 꾸준하게 응답하는지”를 보여 줍니다. 게임·화상회의·영상 통화처럼 실시간성이 필요한 작업에서는 속도 숫자보다 이 값들이 체감에 더 크게 작용합니다.</p>
+<h3>핑(Ping, 지연 시간)</h3>
+<p>내 기기에서 서버까지 왕복하는 데 걸리는 시간(ms)입니다. 낮을수록 좋습니다. 게임·화상회의에서는 <b>20ms 이하</b>면 매우 쾌적, <b>35ms 이하</b>면 양호, <b>60ms</b>를 넘기 시작하면 반응이 둔하게 느껴질 수 있습니다.</p>
+<h3>지터(Jitter)</h3>
+<p>핑이 측정할 때마다 얼마나 들쭉날쭉한지를 나타내는 값(ms)입니다. 평균 핑이 낮아도 지터가 크면 영상 통화가 끊기거나 게임에서 순간적으로 튀는 현상이 생깁니다. <b>10ms 이하</b>면 안정적, <b>20ms 이상</b>이면 불안정의 신호로 봅니다.</p>
+<h3>버퍼블로트(Bufferbloat)</h3>
+<p>유휴 상태에서의 핑과, 다운로드·업로드로 회선에 부하를 준 상태에서의 핑 차이입니다. 값이 크면 누군가 대용량 파일을 받거나 영상을 볼 때 내 게임·통화가 갑자기 느려지는 “버퍼링·렉”의 원인이 됩니다. <b>20ms 이하</b>면 양호하며, 50ms를 넘으면 공유기의 큐 관리 설정(SQM/QoS)이나 기기 교체를 고려해 볼 만합니다.</p>
+<div class="callout"><b>읽는 요령:</b> 다운로드만 높고 핑·지터가 나쁘면 “양은 많은데 길이 막히는 회선”, 속도는 요금제만큼 나오는데 버퍼블로트만 높으면 “부하가 걸릴 때만 느려지는 회선”으로 볼 수 있습니다. QuickTestNo1은 이 세 가지를 함께 보여 주고 요금제 기준 목표 달성률로 정리해 줍니다.</div>
+
+<h2 id="check">③ 인터넷 느릴 때 자가 점검 체크리스트</h2>
+<p>느리다고 느껴질 때는 아래 순서대로 하나씩 확인해 보세요. 대부분의 원인은 회선 자체가 아니라 공유기·Wi‑Fi·백그라운드 사용에서 찾을 수 있습니다.</p>
+<ol>
+<li><b>공유기와 모뎀을 재부팅</b>해 보세요. 전원을 뽑고 30초 뒤 다시 꽂으면 해결되는 경우가 적지 않습니다.</li>
+<li><b>유선(LAN 케이블)으로 측정</b>해 Wi‑Fi 문제인지 회선 문제인지 구분합니다. 유선은 정상인데 Wi‑Fi만 느리면 공유기 위치·대역을 조정합니다.</li>
+<li><b>5GHz 또는 6GHz 대역에 접속</b>해 측정합니다. 2.4GHz는 오래된 기기·주변 가전의 간섭을 받기 쉽습니다.</li>
+<li><b>공유기에서 먼 곳·벽 뒤·금속 물체 근처를 피합니다.</b> 공유기 위치를 바꾸거나 안테나 방향을 조정해 보세요.</li>
+<li><b>백그라운드 사용을 끕니다</b> — 게임 업데이트, 클라우드 동기화, 영상 스트리밍, 다른 기기의 다운로드.</li>
+<li><b>여러 기기가 같은 Wi‑Fi를 쓰고 있지 않은지</b> 확인합니다. 유선 연결 기기 포함입니다.</li>
+<li><b>DNS를 바꿔 봅니다</b> — <code>1.1.1.1</code> 또는 <code>8.8.8.8</code>. 특정 사이트만 느릴 때 도움이 됩니다.</li>
+<li><b>측정 시간대를 바꿔 봅니다.</b> 저녁 시간대에만 느리다면 해당 지역 회선 혼잡일 수 있습니다.</li>
+<li><b>공유기·기기 규격을 확인</b>합니다. 500M·1G 요금제인데 공유기가 Wi‑Fi 4(11n)이거나 WAN 포트가 100M라면 그 이상 속도가 나오지 않습니다.</li>
+<li>위 항목을 모두 확인했는데도 기준보다 크게 낮다면 <b>통신사(KT · SKB · LGU+) 고객센터에 장애 접수</b>를 해 보세요.</li>
+</ol>
+<div class="cta-row"><a class="cta" href="./">← QuickTestNo1에서 바로 측정하기</a></div>
+
+</main>
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="바닥글 메뉴">
+<a href="./">측정</a>
+<a href="guide.html">가이드</a>
+<a href="about.html">소개</a>
+<a href="privacy.html">개인정보처리방침</a>
+<a href="about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+</body>
+</html>
