@@ -2,6 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://quicktestno1.github.io/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 <url><loc>https://quicktestno1.github.io/guide.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/plan-speed-standards.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/ping-jitter-bufferbloat.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/slow-internet-checklist.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/isp-troubleshooting-kr.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/router-placement-wifi.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/wifi-bands-24-5-6ghz.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/gaming-lag-ping-fix.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/dns-server-guide.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/4k-streaming-buffering.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/video-call-upload-jitter.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/lan-cable-cat5e-cat6.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/cloudflare-vs-domestic-speedtest.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/router-qos-priority.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/mobile-vs-home-wifi.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://quicktestno1.github.io/guide/vpn-wfh-slowdown.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://quicktestno1.github.io/about.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://quicktestno1.github.io/privacy.html</loc><lastmod>2026-12-30</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

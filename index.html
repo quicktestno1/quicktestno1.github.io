@@ -292,6 +292,19 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .site-nav a:hover{color:var(--accent-text);background:var(--fill)}
 .site-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .site-copy{margin:0;font-size:11px;color:var(--faint)}
+.ad-slot{display:none}
+.ad-slot.ad-active{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ad-slot-mid.ad-active{min-height:100px}
+.ad-slot-side.ad-active{min-height:250px}
+.ad-slot-bottom.ad-active{min-height:110px}
+.ad-slot ins{display:block}
+.guide-links .card-head{margin-bottom:8px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.guide-grid a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:var(--r-sm);background:var(--fill);color:var(--text);text-decoration:none;font-size:12px;font-weight:700;line-height:1.35}
+.guide-grid a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.guide-grid a:focus-visible,.guide-all:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.guide-all{display:inline-flex;align-items:center;min-height:34px;margin-top:6px;font-size:12px;font-weight:700;color:var(--accent-text);text-decoration:none}
+@media (max-width:760px){.guide-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -389,6 +402,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="chips sm" id="planChips2" role="group" aria-label="기준 요금제"></div>
 <p class="note">글로벌 CDN(Cloudflare) 기준 측정이라 국내 기가 인터넷(KT/SKB/LGU+)은 해외망 경유로 다소 낮게 보일 수 있어요.</p>
 </section>
+
+<!-- 애드센스 슬롯 ② (왼쪽 패널 sticky 하단 · 300x250): 승인 후 ad-active 클래스를 붙이고, 안에 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="rectangle"></ins> 와 adsbygoogle push 스크립트를 넣으세요 -->
+<div class="ad-slot ad-slot-side" data-ad-placement="side" aria-hidden="true"></div>
 </aside>
 
 <!-- RIGHT: 분석 대시보드 -->
@@ -420,6 +436,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="card-head"><h3>용도별 체감 등급</h3><span class="hint" id="gradeHint">측정하면 채워져요</span></div>
 <div class="grade-grid" id="gradeGrid"></div>
 </section>
+
+<!-- 애드센스 슬롯 ① (1단 핵심 요약·등급 ↔ 2단 원인 분석 사이 · 가로형): 승인 후 이 div에 ad-active 클래스를 붙이고, 안에 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> 와 adsbygoogle push 스크립트를 넣으세요 -->
+<div class="ad-slot ad-slot-mid" data-ad-placement="mid" aria-hidden="true"></div>
 
 <section class="sec detail-only" id="sec2" aria-label="원인 해부">
 <div class="sec-title"><h2>왜 이렇게 나왔을까</h2><span class="hint">원인 해부 · 추정 항목은 「추정」 표시</span></div>
@@ -524,6 +543,22 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </li>
 </ul>
 </section>
+
+<section class="card guide-links" aria-label="인기 네트워크 가이드">
+<div class="card-head"><h3>인기 네트워크 가이드</h3><span class="hint">읽는 시간 2~4분</span></div>
+<div class="guide-grid">
+<a href="guide/plan-speed-standards.html">100M·500M·1G 요금제 정상 속도 기준</a>
+<a href="guide/slow-internet-checklist.html">인터넷이 갑자기 느려질 때 자가 점검 7단계</a>
+<a href="guide/router-placement-wifi.html">공유기 위치로 와이파이 속도 올리는 법</a>
+<a href="guide/wifi-bands-24-5-6ghz.html">2.4GHz vs 5GHz vs 6GHz, 언제 뭘 쓸까?</a>
+<a href="guide/gaming-lag-ping-fix.html">게임 핑 튀는 이유와 렉 줄이는 설정 5가지</a>
+<a href="guide/4k-streaming-buffering.html">유튜브·넷플릭스 4K 버퍼링 해결 최소 속도</a>
+</div>
+<a class="guide-all" href="guide.html">가이드 15편 전체 보기 →</a>
+</section>
+
+<!-- 애드센스 슬롯 ③ (하단 히스토리·체크리스트 아래 · 가로형): 승인 후 ad-active 클래스를 붙이고, 안에 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> 와 adsbygoogle push 스크립트를 넣으세요 -->
+<div class="ad-slot ad-slot-bottom" data-ad-placement="bottom" aria-hidden="true"></div>
 
 <p class="foot">실측은 Cloudflare 공개 측정 엔드포인트(speed.cloudflare.com)를 사용해요. 네트워크가 차단된 환경에서는 오류를 안내하고, 「데모 미리보기」는 실제 측정값이 아닌 시뮬레이션입니다.</p>
 </main>
