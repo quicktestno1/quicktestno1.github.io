@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>공유기 QoS로 게임·화상회의 우선순위 주는 법 — QuickTestNo1</title>
+<meta name="description" content="공유기 QoS로 게임기·화상회의 기기에 우선순위를 주고 대역폭 상한을 85~90%로 제한해 버퍼블로트를 줄이는 설정 순서와 제조사별 메뉴를 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quicktestno1.github.io/guide/router-qos-priority.html">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="공유기 QoS로 게임·화상회의 우선순위 주는 법">
+<meta property="og:description" content="공유기 QoS로 게임기·화상회의 기기에 우선순위를 주고 대역폭 상한을 85~90%로 제한해 버퍼블로트를 줄이는 설정 순서와 제조사별 메뉴를 정리했습니다.">
+<meta property="og:url" content="https://quicktestno1.github.io/guide/router-qos-priority.html">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "공유기 QoS로 게임·화상회의 우선순위 주는 법", "description": "공유기 QoS로 게임기·화상회의 기기에 우선순위를 주고 대역폭 상한을 85~90%로 제한해 버퍼블로트를 줄이는 설정 순서와 제조사별 메뉴를 정리했습니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://quicktestno1.github.io/guide/router-qos-priority.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://quicktestno1.github.io/guide/router-qos-priority.html"}, "author": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}, "publisher": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://quicktestno1.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://quicktestno1.github.io/guide.html"}, {"@type": "ListItem", "position": 3, "name": "공유기 QoS 우선순위 설정", "item": "https://quicktestno1.github.io/guide/router-qos-priority.html"}]}]}
+</script>
+<script>
+(function(){try{var t=localStorage.getItem('netdiag.theme.v1');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF; --r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:var(--accent-text)}
+.wrap{max-width:780px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 16px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-.02em;padding:6px 2px}
+.brand:hover{color:var(--accent-text)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:13px}
+.topbar nav a{color:var(--quiet);text-decoration:none;padding:6px 9px;border-radius:9px;display:inline-flex;align-items:center;min-height:34px}
+.topbar nav a:hover{background:var(--fill);color:var(--text)}
+.topbar nav a[aria-current="page"]{color:var(--accent-text);background:var(--accent-soft);font-weight:700}
+.brand:focus-visible,.topbar nav a:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--quiet);margin:0 0 14px;font-size:14.5px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:28px 0 8px;padding-top:4px}
+h2:first-of-type{margin-top:16px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--quiet);font-weight:700;font-size:12.5px;background:var(--fill)}
+td b{font-weight:700}
+.note{font-size:12.5px;color:var(--quiet);line-height:1.6}
+.callout{background:var(--accent-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+.callout b{font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:6px}
+.cta-row{margin:16px 0 4px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--key);color:var(--on-key);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 15px;font-size:14px}
+.cta:hover{opacity:.9}
+bt, .fine{font-size:12px;color:var(--faint)}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+@media (max-width:480px){
+h1{font-size:21px}
+main.doc{padding:16px 14px 12px}
+body{font-size:14.5px}
+}
+.crumb{font-size:12px;color:var(--quiet);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.crumb a{color:var(--quiet);text-decoration:none}
+.crumb a:hover{color:var(--accent-text)}
+.art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;font-size:12px;color:var(--faint)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;font-weight:700;white-space:nowrap}
+.cat{margin-top:22px}
+.cat h2{font-size:17px;margin:0 0 2px}
+.cat-sub{margin:0 0 8px;font-size:12.5px;color:var(--quiet)}
+.gcards{display:grid;gap:8px}
+.gcard{display:block;padding:12px 13px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);border:1px solid transparent}
+.gcard:hover{border-color:var(--accent);background:var(--accent-soft)}
+.gcard-t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;line-height:1.4}
+.gcard-d{display:block;margin:4px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.rel{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.rel h2{font-size:15px;margin:0 0 8px;padding-top:0}
+.rel ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.rel a{display:block;padding:10px 12px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);font-size:13.5px;font-weight:600;line-height:1.4}
+.rel a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.rel a span{display:block;font-size:11.5px;color:var(--quiet);font-weight:500;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="../">QuickTestNo1</a>
+<nav aria-label="사이트 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html" aria-current="page">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+</nav>
+</header>
+<main class="doc">
+<nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span aria-hidden="true">›</span><a href="../guide.html">가이드</a><span aria-hidden="true">›</span><span>공유기 QoS 우선순위 설정</span></nav>
+<article>
+<h1>공유기 QoS로 게임·화상회의 우선순위 주는 법</h1>
+<div class="art-meta"><span class="badge">읽는 시간 약 3분</span><time datetime="2026-12-30">2026년 12월 30일</time></div>
+<p class="lead">QoS(서비스 품질)는 특정 기기·트래픽에 우선순위를 주고 전체 대역폭 상한을 제한해, 버퍼블로트와 ‘다운로드 때문에 게임이 튀는’ 문제를 줄이는 기능입니다.</p>
+<h2 id="what">QoS가 하는 일</h2>
+<ul>
+<li>게임 콘솔·PC·화상회의 기기의 패킷을 먼저 보내 줍니다.</li>
+<li>전체 대역폭 상한(보통 회선의 85~90%)을 걸어 공유기 버퍼가 가득 차는 것을 막습니다 → 버퍼블로트 감소.</li>
+<li>회선 속도 자체를 늘려 주지는 않습니다.</li>
+</ul>
+
+<h2 id="steps">설정 순서</h2>
+<ol>
+<li>공유기 관리자 페이지에 접속합니다. 주소는 보통 <code>192.168.0.1</code> 또는 <code>192.168.1.1</code>, 계정은 공유기 뒷면 라벨에 있습니다.</li>
+<li>QoS·트래픽 관리 메뉴를 찾습니다.</li>
+<li>게임기·PC·회의용 노트북의 MAC 주소를 등록해 우선순위를 ‘높음’으로 둡니다.</li>
+<li>전체 다운로드·업로드 대역폭 상한을 회선 속도의 약 85~90%로 입력합니다. 예: 500M 회선이면 다운로드 450Mbps, 업로드 400Mbps 내외.</li>
+<li>저장 후 공유기를 재부팅하고 QuickTestNo1로 버퍼블로트 수치가 내려갔는지 확인합니다.</li>
+</ol>
+
+<h2 id="menu">제조사 메뉴 예시</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>제조사</th><th>메뉴 위치 예시</th></tr></thead>
+<tbody>
+<tr><td>ipTIME</td><td>고급설정 → 트래픽 관리 → QoS 설정</td></tr>
+<tr><td>ASUS</td><td>Adaptive QoS / QoS → 대역폭 제한</td></tr>
+<tr><td>TP‑Link</td><td>고급 → QoS</td></tr>
+<tr><td>OpenWrt</td><td>SQM(CAKE·fq_codel) 패키지</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">메뉴 이름과 위치는 제품·펌웨어 버전에 따라 다릅니다. QoS·SQM 기능이 없는 구형 공유기는 해당 기능이 있는 모델로 바꾸는 것이 확실합니다.</p>
+
+<h2 id="check">QoS가 잘 걸렸는지 확인하기</h2>
+<p>설정 전후로 QuickTestNo1을 두 번 측정해 비교하세요. 다운로드 중 핑 증가분(버퍼블로트)이 50ms에서 20ms 이하로 내려오면 상한과 우선순위가 제대로 걸린 것입니다. 수치 변화가 없다면 공유기가 QoS를 지원하지 않거나 꺼져 있는 상태일 수 있으니 펌웨어와 설정 화면을 다시 확인하세요.</p>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>Q. QoS를 켜면 인터넷이 느려지나요?</h3>
+<p>상한을 85~90%로 두면 평소 체감 속도 차이는 거의 없고, 대용량 전송 중에도 응답성이 좋아집니다. 상한을 너무 낮추면 전체 속도가 줄어듭니다.</p>
+<h3>Q. 어떤 기기를 우선순위에 두나요?</h3>
+<p>게임기, 화상회의용 PC·노트북, TV 스트리밍 박스 순으로 두면 무난합니다.</p>
+<h3>Q. QoS로 게임 핑이 얼마나 줄어들까요?</h3>
+<p>다른 기기가 대역폭을 쓰는 상황에서 핑 튐(버퍼블로트)이 크게 줄어드는 경우가 많습니다. 회선의 기본 핑 자체는 바뀌지 않습니다.</p>
+<div class="cta-row"><a class="cta" href="/">내 인터넷 속도 지금 측정하기 →</a></div>
+</article>
+<aside class="rel" aria-label="관련 글">
+<h2>관련 글</h2>
+<ul>
+<li><a href="ping-jitter-bufferbloat.html">핑(Ping)·지터(Jitter)·버퍼블로트 쉽게 이해하기<span>핑·지터·버퍼블로트 · 약 3분</span></a></li>
+<li><a href="gaming-lag-ping-fix.html">게임 핑 튀는 이유와 렉 줄이는 설정 5가지<span>게임 핑 튀는 이유와 렉 줄이기 · 약 2분</span></a></li>
+<li><a href="video-call-upload-jitter.html">화상회의(Zoom·Meet) 끊길 때 업로드·지터 확인법<span>화상회의 끊김 — 업로드·지터 확인 · 약 2분</span></a></li>
+</ul>
+</aside>
+</main>
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="바닥글 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+<a href="../about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+</body>
+</html>

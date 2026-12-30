@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>인터넷이 갑자기 느려질 때 자가 점검 7단계 — QuickTestNo1</title>
+<meta name="description" content="인터넷이 갑자기 느려졌을 때 무선·유선 구분부터 재부팅, 대역 변경, 백그라운드 확인, 장비 규격, 통신사 장애 접수까지 7단계로 정리한 체크리스트.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quicktestno1.github.io/guide/slow-internet-checklist.html">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인터넷이 갑자기 느려질 때 자가 점검 7단계">
+<meta property="og:description" content="인터넷이 갑자기 느려졌을 때 무선·유선 구분부터 재부팅, 대역 변경, 백그라운드 확인, 장비 규격, 통신사 장애 접수까지 7단계로 정리한 체크리스트.">
+<meta property="og:url" content="https://quicktestno1.github.io/guide/slow-internet-checklist.html">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "인터넷이 갑자기 느려질 때 자가 점검 7단계", "description": "인터넷이 갑자기 느려졌을 때 무선·유선 구분부터 재부팅, 대역 변경, 백그라운드 확인, 장비 규격, 통신사 장애 접수까지 7단계로 정리한 체크리스트.", "inLanguage": "ko-KR", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://quicktestno1.github.io/guide/slow-internet-checklist.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://quicktestno1.github.io/guide/slow-internet-checklist.html"}, "author": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}, "publisher": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://quicktestno1.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://quicktestno1.github.io/guide.html"}, {"@type": "ListItem", "position": 3, "name": "느려질 때 자가 점검 7단계", "item": "https://quicktestno1.github.io/guide/slow-internet-checklist.html"}]}]}
+</script>
+<script>
+(function(){try{var t=localStorage.getItem('netdiag.theme.v1');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF; --r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:var(--accent-text)}
+.wrap{max-width:780px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 16px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-.02em;padding:6px 2px}
+.brand:hover{color:var(--accent-text)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:13px}
+.topbar nav a{color:var(--quiet);text-decoration:none;padding:6px 9px;border-radius:9px;display:inline-flex;align-items:center;min-height:34px}
+.topbar nav a:hover{background:var(--fill);color:var(--text)}
+.topbar nav a[aria-current="page"]{color:var(--accent-text);background:var(--accent-soft);font-weight:700}
+.brand:focus-visible,.topbar nav a:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--quiet);margin:0 0 14px;font-size:14.5px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:28px 0 8px;padding-top:4px}
+h2:first-of-type{margin-top:16px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--quiet);font-weight:700;font-size:12.5px;background:var(--fill)}
+td b{font-weight:700}
+.note{font-size:12.5px;color:var(--quiet);line-height:1.6}
+.callout{background:var(--accent-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+.callout b{font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:6px}
+.cta-row{margin:16px 0 4px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--key);color:var(--on-key);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 15px;font-size:14px}
+.cta:hover{opacity:.9}
+bt, .fine{font-size:12px;color:var(--faint)}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+@media (max-width:480px){
+h1{font-size:21px}
+main.doc{padding:16px 14px 12px}
+body{font-size:14.5px}
+}
+.crumb{font-size:12px;color:var(--quiet);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.crumb a{color:var(--quiet);text-decoration:none}
+.crumb a:hover{color:var(--accent-text)}
+.art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;font-size:12px;color:var(--faint)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;font-weight:700;white-space:nowrap}
+.cat{margin-top:22px}
+.cat h2{font-size:17px;margin:0 0 2px}
+.cat-sub{margin:0 0 8px;font-size:12.5px;color:var(--quiet)}
+.gcards{display:grid;gap:8px}
+.gcard{display:block;padding:12px 13px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);border:1px solid transparent}
+.gcard:hover{border-color:var(--accent);background:var(--accent-soft)}
+.gcard-t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;line-height:1.4}
+.gcard-d{display:block;margin:4px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.rel{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.rel h2{font-size:15px;margin:0 0 8px;padding-top:0}
+.rel ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.rel a{display:block;padding:10px 12px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);font-size:13.5px;font-weight:600;line-height:1.4}
+.rel a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.rel a span{display:block;font-size:11.5px;color:var(--quiet);font-weight:500;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="../">QuickTestNo1</a>
+<nav aria-label="사이트 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html" aria-current="page">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+</nav>
+</header>
+<main class="doc">
+<nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span aria-hidden="true">›</span><a href="../guide.html">가이드</a><span aria-hidden="true">›</span><span>느려질 때 자가 점검 7단계</span></nav>
+<article>
+<h1>인터넷이 갑자기 느려질 때 자가 점검 7단계</h1>
+<div class="art-meta"><span class="badge">읽는 시간 약 3분</span><time datetime="2026-12-30">2026년 12월 30일</time></div>
+<p class="lead">인터넷이 느려졌다면 대부분의 원인은 회선 자체보다 공유기·Wi‑Fi·백그라운드 사용에 있습니다. 아래 7단계를 순서대로 하면 10분 안에 원인 범위를 좁힐 수 있습니다.</p>
+<h2 id="steps">자가 점검 7단계</h2>
+<ol>
+<li><b>유선으로 먼저 측정합니다.</b> 랜선으로 연결해 측정합니다. 유선은 정상인데 Wi‑Fi만 느리면 공유기·무선 문제, 유선도 느리면 회선·모뎀·통신사 문제로 범위를 좁힙니다.</li>
+<li><b>공유기와 모뎀을 재부팅합니다.</b> 전원을 뽑고 30초 이상 기다렸다 다시 꼽습니다. 재부팅 후 1~2분 뒤 측정합니다.</li>
+<li><b>Wi‑Fi 대역을 바꿉니다.</b> 2.4GHz 대신 5GHz 또는 6GHz SSID에 연결하고 공유기 바로 앞에서 측정합니다.</li>
+<li><b>백그라운드 트래픽을 끕니다.</b> 게임 업데이트, 클라우드 동기화, 영상 스트리밍, 다른 기기의 다운로드, 토렌트를 확인합니다.</li>
+<li><b>공유기 위치를 점검합니다.</b> 벽·금속·전자레인지·수족관·TV 뒤를 피하고, 집의 높은 중앙 위치로 옮깁니다.</li>
+<li><b>장비 규격을 확인합니다.</b> 공유기 WAN·LAN 포트가 1G 이상인지, 랜 케이블이 Cat5e 이상 8가닥인지, 기기 랜카드가 요금제를 받쳐 주는지 봅니다.</li>
+<li><b>시간대와 장애를 확인합니다.</b> 저녁에만 느리면 지역 회선 혼잡일 수 있습니다. 여러 시간대에 측정한 결과를 남기고 통신사에 장애를 접수합니다.</li>
+</ol>
+
+<h2 id="map">증상별 원인 요약</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>증상</th><th>가장 흔한 원인</th><th>첫 조치</th></tr></thead>
+<tbody>
+<tr><td>특정 시간대만 느림</td><td>지역 회선 혼잡</td><td>다른 시간대 측정·통신사 문의</td></tr>
+<tr><td>Wi‑Fi만 느림</td><td>2.4GHz·거리·간섭</td><td>5GHz 전환·위치 이동</td></tr>
+<tr><td>다운로드 중 렉</td><td>버퍼블로트</td><td>QoS·유선 연결</td></tr>
+<tr><td>특정 사이트만 느림</td><td>DNS·해외 경로</td><td>DNS 변경</td></tr>
+<tr><td>100Mbps 상한 고정</td><td>4가닥 케이블·100M 포트</td><td>케이블 교체</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="how">측정할 때 지키면 좋은 것</h2>
+<p>측정은 같은 자리에서 조건을 바꿔 가며 비교하는 것이 핵심입니다. 공유기 재부팅 직후에는 1~2분 기다렸다 측정하고, Wi‑Fi 측정은 같은 자리에서 3회를 재어 중간값을 남겨 두세요. 유선과 Wi‑Fi 수치를 나란히 기록해 두면 통신사 상담 때도 근거로 쓰기 좋습니다.</p>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>Q. 재부팅만으로 좋아지기도 하나요?</h3>
+<p>네. 공유기를 오래 켜 두며 쌓인 연결·오류가 정리되어 속도와 끊김이 나아지는 경우가 적지 않습니다.</p>
+<h3>Q. 7단계 후에도 그대로라면?</h3>
+<p>통신사 고객센터(KT 100 · SKB 106 · LGU+ 101)에 장애를 접수하고, 유선 직결 측정 결과 2회를 함께 알려 주세요.</p>
+<div class="cta-row"><a class="cta" href="/">내 인터넷 속도 지금 측정하기 →</a></div>
+</article>
+<aside class="rel" aria-label="관련 글">
+<h2>관련 글</h2>
+<ul>
+<li><a href="isp-troubleshooting-kr.html">KT·SKB·LGU+ 기가 인터넷 속도 안 나올 때 AS 전 확인법<span>통신사별 AS 전 확인법 · 약 2분</span></a></li>
+<li><a href="router-placement-wifi.html">공유기 위치 하나로 와이파이 속도 올리는 법<span>공유기 위치로 와이파이 속도 올리기 · 약 3분</span></a></li>
+<li><a href="wifi-bands-24-5-6ghz.html">2.4GHz vs 5GHz vs 6GHz 차이 — 언제 뭘 써야 할까?<span>2.4GHz·5GHz·6GHz 차이 · 약 2분</span></a></li>
+</ul>
+</aside>
+</main>
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="바닥글 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+<a href="../about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+</body>
+</html>

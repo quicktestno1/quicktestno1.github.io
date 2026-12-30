@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>핑(Ping)·지터(Jitter)·버퍼블로트 쉽게 이해하기 — QuickTestNo1</title>
+<meta name="description" content="핑, 지터, 버퍼블로트의 뜻과 좋음·보통·주의 기준 수치, 게임과 화상회의에서 핑이 튀는 버퍼블로트를 줄이는 방법을 쉽게 설명합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quicktestno1.github.io/guide/ping-jitter-bufferbloat.html">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="핑(Ping)·지터(Jitter)·버퍼블로트 쉽게 이해하기">
+<meta property="og:description" content="핑, 지터, 버퍼블로트의 뜻과 좋음·보통·주의 기준 수치, 게임과 화상회의에서 핑이 튀는 버퍼블로트를 줄이는 방법을 쉽게 설명합니다.">
+<meta property="og:url" content="https://quicktestno1.github.io/guide/ping-jitter-bufferbloat.html">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "핑(Ping)·지터(Jitter)·버퍼블로트 쉽게 이해하기", "description": "핑, 지터, 버퍼블로트의 뜻과 좋음·보통·주의 기준 수치, 게임과 화상회의에서 핑이 튀는 버퍼블로트를 줄이는 방법을 쉽게 설명합니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://quicktestno1.github.io/guide/ping-jitter-bufferbloat.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://quicktestno1.github.io/guide/ping-jitter-bufferbloat.html"}, "author": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}, "publisher": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://quicktestno1.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://quicktestno1.github.io/guide.html"}, {"@type": "ListItem", "position": 3, "name": "핑·지터·버퍼블로트", "item": "https://quicktestno1.github.io/guide/ping-jitter-bufferbloat.html"}]}]}
+</script>
+<script>
+(function(){try{var t=localStorage.getItem('netdiag.theme.v1');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF; --r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:var(--accent-text)}
+.wrap{max-width:780px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 16px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-.02em;padding:6px 2px}
+.brand:hover{color:var(--accent-text)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:13px}
+.topbar nav a{color:var(--quiet);text-decoration:none;padding:6px 9px;border-radius:9px;display:inline-flex;align-items:center;min-height:34px}
+.topbar nav a:hover{background:var(--fill);color:var(--text)}
+.topbar nav a[aria-current="page"]{color:var(--accent-text);background:var(--accent-soft);font-weight:700}
+.brand:focus-visible,.topbar nav a:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--quiet);margin:0 0 14px;font-size:14.5px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:28px 0 8px;padding-top:4px}
+h2:first-of-type{margin-top:16px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--quiet);font-weight:700;font-size:12.5px;background:var(--fill)}
+td b{font-weight:700}
+.note{font-size:12.5px;color:var(--quiet);line-height:1.6}
+.callout{background:var(--accent-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+.callout b{font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:6px}
+.cta-row{margin:16px 0 4px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--key);color:var(--on-key);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 15px;font-size:14px}
+.cta:hover{opacity:.9}
+bt, .fine{font-size:12px;color:var(--faint)}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+@media (max-width:480px){
+h1{font-size:21px}
+main.doc{padding:16px 14px 12px}
+body{font-size:14.5px}
+}
+.crumb{font-size:12px;color:var(--quiet);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.crumb a{color:var(--quiet);text-decoration:none}
+.crumb a:hover{color:var(--accent-text)}
+.art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;font-size:12px;color:var(--faint)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;font-weight:700;white-space:nowrap}
+.cat{margin-top:22px}
+.cat h2{font-size:17px;margin:0 0 2px}
+.cat-sub{margin:0 0 8px;font-size:12.5px;color:var(--quiet)}
+.gcards{display:grid;gap:8px}
+.gcard{display:block;padding:12px 13px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);border:1px solid transparent}
+.gcard:hover{border-color:var(--accent);background:var(--accent-soft)}
+.gcard-t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;line-height:1.4}
+.gcard-d{display:block;margin:4px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.rel{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.rel h2{font-size:15px;margin:0 0 8px;padding-top:0}
+.rel ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.rel a{display:block;padding:10px 12px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);font-size:13.5px;font-weight:600;line-height:1.4}
+.rel a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.rel a span{display:block;font-size:11.5px;color:var(--quiet);font-weight:500;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="../">QuickTestNo1</a>
+<nav aria-label="사이트 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html" aria-current="page">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+</nav>
+</header>
+<main class="doc">
+<nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span aria-hidden="true">›</span><a href="../guide.html">가이드</a><span aria-hidden="true">›</span><span>핑·지터·버퍼블로트</span></nav>
+<article>
+<h1>핑(Ping)·지터(Jitter)·버퍼블로트 쉽게 이해하기</h1>
+<div class="art-meta"><span class="badge">읽는 시간 약 3분</span><time datetime="2026-12-30">2026년 12월 30일</time></div>
+<p class="lead">다운로드 속도는 “얼마나 많이” 보내는지이고, 핑·지터·버퍼블로트는 “얼마나 빠르고 꾸준하게 반응하는지”입니다. 게임·화상회의·영상통화에서는 이 세 값이 체감을 좌우합니다.</p>
+<h2 id="what">한 줄 정의와 기준 수치</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>항목</th><th>뜻</th><th>단위</th><th>좋음</th><th>보통</th><th>주의</th></tr></thead>
+<tbody>
+<tr><td><b>핑(Ping)</b></td><td>내 기기 ↔ 서버 왕복 시간</td><td>ms</td><td>20 이하</td><td>20~50</td><td>60 이상</td></tr>
+<tr><td><b>지터(Jitter)</b></td><td>핑이 측정마다 흔들리는 정도</td><td>ms</td><td>10 이하</td><td>10~20</td><td>20 이상</td></tr>
+<tr><td><b>버퍼블로트</b></td><td>부하를 걸었을 때 핑이 늘어나는 폭</td><td>ms</td><td>20 이하</td><td>20~50</td><td>50 이상</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>비유:</b> 고속도로에 빗대면 쉽습니다. 차선이 많을수록 다운로드 속도가 높고, 신호등 대기 시간이 핑, 대기 시간이 들쭉날쭉한 것이 지터, 차가 갑자기 몰려 길이 막히는 현상이 버퍼블로트입니다.</div>
+
+<h2 id="ping">핑(Ping) — 왕복 지연 시간</h2>
+<p>내 기기에서 서버까지 요청이 왕복하는 시간입니다. 게임은 핑 20ms 이하를 ‘매우 쾌적’, 35ms 이하를 양호로 봅니다. 60ms를 넘으면 클릭 반응이 둔하게 느껴질 수 있습니다. 해외 서버 게임은 물리적 거리 때문에 100~200ms가 나오는 것이 정상입니다.</p>
+
+<h2 id="jitter">지터(Jitter) — 지연의 들쭉날쭉함</h2>
+<p>핑의 변동폭입니다. 평균 핑이 20ms여도 지터가 30ms면 영상 통화에서 목소리가 로봇처럼 들리거나 화면이 멈춥니다. Wi‑Fi 간섭, 전자레인지·다른 무선 기기, 공유기 부하가 지터를 키웁니다.</p>
+
+<h2 id="bb">버퍼블로트(Bufferbloat) — 부하 때만 느려짐</h2>
+<p>아무도 쓰지 않을 때 핑은 15ms인데 대용량 다운로드를 시작하면 120ms까지 치솟는 현상입니다. 공유기의 버퍼에 데이터가 쌓이면서 응답 패킷이 뒤로 밀리기 때문입니다. 누군가 파일을 받는 순간 내 게임·통화가 느려진다면 거의 버퍼블로트입니다.</p>
+
+<h2 id="fix">어떻게 줄이나</h2>
+<ul>
+<li>유선(LAN)으로 연결하면 Wi‑Fi 간섭에서 오는 지터가 크게 줄어듭니다.</li>
+<li>공유기의 QoS·SQM 기능으로 게임·통화 트래픽을 우선순위로 두거나 전체 대역폭 상한을 85~90%로 제한합니다.</li>
+<li>대용량 다운로드·업데이트를 게임·회의 시간에 겹치지 않게 합니다.</li>
+<li>공유기·모뎀 재부팅과 펌웨어 업데이트로 쌓인 버퍼·오류를 정리합니다.</li>
+</ul>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>Q. 다운로드는 500Mbps로 빠른데 게임은 왜 렉인가요?</h3>
+<p>속도와 반응성은 다른 지표입니다. 핑·지터가 높거나 버퍼블로트가 크면 다운로드가 빨라도 렉이 납니다.</p>
+<h3>Q. 버퍼블로트 수치만 높습니다.</h3>
+<p>회선 자체보다 공유기의 큐 관리 문제일 가능성이 큽니다. QoS 또는 SQM 설정, 유선 연결, 공유기 교체를 고려해 보세요.</p>
+<h3>Q. 측정값이 자주 바뀝니다.</h3>
+<p>Wi‑Fi에서 측정하면 주변 간섭으로 변동이 큽니다. 유선으로 3회 측정해 평균을 보는 것이 정확합니다.</p>
+<div class="cta-row"><a class="cta" href="/">내 인터넷 속도 지금 측정하기 →</a></div>
+</article>
+<aside class="rel" aria-label="관련 글">
+<h2>관련 글</h2>
+<ul>
+<li><a href="plan-speed-standards.html">100M·500M·1G 요금제별 정상 속도 기준 — 실측 몇 %가 정상일까?<span>요금제별 정상 속도 기준 · 약 3분</span></a></li>
+<li><a href="gaming-lag-ping-fix.html">게임 핑 튀는 이유와 렉 줄이는 설정 5가지<span>게임 핑 튀는 이유와 렉 줄이기 · 약 2분</span></a></li>
+<li><a href="router-qos-priority.html">공유기 QoS로 게임·화상회의 우선순위 주는 법<span>공유기 QoS 우선순위 설정 · 약 3분</span></a></li>
+</ul>
+</aside>
+</main>
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="바닥글 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+<a href="../about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+</body>
+</html>

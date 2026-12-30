@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>재택근무·VPN 연결 시 속도 저하 원인과 개선 팁 — QuickTestNo1</title>
+<meta name="description" content="VPN을 켜면 느려지는 원인(경로 우회, 서버 혼잡, 암호화 오버헤드, MTU, 회사 보안 장비)과 VPN 전후 측정법, WireGuard·분할 터널링 등 개선 팁.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quicktestno1.github.io/guide/vpn-wfh-slowdown.html">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="재택근무·VPN 연결 시 속도 저하 원인과 개선 팁">
+<meta property="og:description" content="VPN을 켜면 느려지는 원인(경로 우회, 서버 혼잡, 암호화 오버헤드, MTU, 회사 보안 장비)과 VPN 전후 측정법, WireGuard·분할 터널링 등 개선 팁.">
+<meta property="og:url" content="https://quicktestno1.github.io/guide/vpn-wfh-slowdown.html">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "재택근무·VPN 연결 시 속도 저하 원인과 개선 팁", "description": "VPN을 켜면 느려지는 원인(경로 우회, 서버 혼잡, 암호화 오버헤드, MTU, 회사 보안 장비)과 VPN 전후 측정법, WireGuard·분할 터널링 등 개선 팁.", "inLanguage": "ko-KR", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://quicktestno1.github.io/guide/vpn-wfh-slowdown.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://quicktestno1.github.io/guide/vpn-wfh-slowdown.html"}, "author": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}, "publisher": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://quicktestno1.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://quicktestno1.github.io/guide.html"}, {"@type": "ListItem", "position": 3, "name": "VPN·재택근무 속도 저하 원인", "item": "https://quicktestno1.github.io/guide/vpn-wfh-slowdown.html"}]}]}
+</script>
+<script>
+(function(){try{var t=localStorage.getItem('netdiag.theme.v1');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF; --r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:var(--accent-text)}
+.wrap{max-width:780px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 16px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-.02em;padding:6px 2px}
+.brand:hover{color:var(--accent-text)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:13px}
+.topbar nav a{color:var(--quiet);text-decoration:none;padding:6px 9px;border-radius:9px;display:inline-flex;align-items:center;min-height:34px}
+.topbar nav a:hover{background:var(--fill);color:var(--text)}
+.topbar nav a[aria-current="page"]{color:var(--accent-text);background:var(--accent-soft);font-weight:700}
+.brand:focus-visible,.topbar nav a:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--quiet);margin:0 0 14px;font-size:14.5px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:28px 0 8px;padding-top:4px}
+h2:first-of-type{margin-top:16px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--quiet);font-weight:700;font-size:12.5px;background:var(--fill)}
+td b{font-weight:700}
+.note{font-size:12.5px;color:var(--quiet);line-height:1.6}
+.callout{background:var(--accent-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+.callout b{font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:6px}
+.cta-row{margin:16px 0 4px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--key);color:var(--on-key);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 15px;font-size:14px}
+.cta:hover{opacity:.9}
+bt, .fine{font-size:12px;color:var(--faint)}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+@media (max-width:480px){
+h1{font-size:21px}
+main.doc{padding:16px 14px 12px}
+body{font-size:14.5px}
+}
+.crumb{font-size:12px;color:var(--quiet);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.crumb a{color:var(--quiet);text-decoration:none}
+.crumb a:hover{color:var(--accent-text)}
+.art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;font-size:12px;color:var(--faint)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;font-weight:700;white-space:nowrap}
+.cat{margin-top:22px}
+.cat h2{font-size:17px;margin:0 0 2px}
+.cat-sub{margin:0 0 8px;font-size:12.5px;color:var(--quiet)}
+.gcards{display:grid;gap:8px}
+.gcard{display:block;padding:12px 13px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);border:1px solid transparent}
+.gcard:hover{border-color:var(--accent);background:var(--accent-soft)}
+.gcard-t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;line-height:1.4}
+.gcard-d{display:block;margin:4px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.rel{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.rel h2{font-size:15px;margin:0 0 8px;padding-top:0}
+.rel ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.rel a{display:block;padding:10px 12px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);font-size:13.5px;font-weight:600;line-height:1.4}
+.rel a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.rel a span{display:block;font-size:11.5px;color:var(--quiet);font-weight:500;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="../">QuickTestNo1</a>
+<nav aria-label="사이트 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html" aria-current="page">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+</nav>
+</header>
+<main class="doc">
+<nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span aria-hidden="true">›</span><a href="../guide.html">가이드</a><span aria-hidden="true">›</span><span>VPN·재택근무 속도 저하 원인</span></nav>
+<article>
+<h1>재택근무·VPN 연결 시 속도 저하 원인과 개선 팁</h1>
+<div class="art-meta"><span class="badge">읽는 시간 약 3분</span><time datetime="2026-12-30">2026년 12월 30일</time></div>
+<p class="lead">VPN을 켜면 인터넷이 갑자기 느려지는 이유는 대부분 ‘경로가 멀어지고’, ‘VPN 서버가 붐비고’, ‘암호화를 처리하는 장비가 약해서’입니다. 원인별로 확인하는 방법을 정리했습니다.</p>
+<h2 id="why">속도 저하의 5가지 원인</h2>
+<ol>
+<li><b>경로 우회</b> — 모든 트래픽이 VPN 서버를 거칩니다. 해외 서버라면 왕복 거리가 수천 km 늘어 지연이 50~200ms 추가됩니다.</li>
+<li><b>VPN 서버 혼잡</b> — 같은 서버에 사용자가 몰리면 다운로드·업로드가 함께 떨어집니다.</li>
+<li><b>암호화 오버헤드</b> — 최신 PC는 수백 Mbps~Gbps를 처리하지만, 저가 공유기의 VPN 기능이나 구형 프로토콜은 100Mbps 미만이 한계일 수 있습니다.</li>
+<li><b>MTU·단편화</b> — 터널 헤더로 패킷이 커지면 쪼개지며 재전송이 늘어납니다.</li>
+<li><b>회사 보안 장비·프록시</b> — 기업 VPN은 방화벽 검사·DLP를 거치므로 정책상 속도가 제한될 수 있습니다.</li>
+</ol>
+
+<h2 id="measure">VPN 켜기 전후로 측정하기</h2>
+<ol>
+<li>VPN을 끈 상태에서 QuickTestNo1로 다운로드·업로드·핑·지터를 측정합니다.</li>
+<li>VPN을 켜고 같은 조건에서 다시 측정합니다.</li>
+<li>다운로드가 크게 줄면 서버·경로·장비 병목, 업로드만 줄면 암호화·업로드 대역, 지터가 커지면 서버 혼잡·Wi‑Fi 문제입니다.</li>
+</ol>
+
+<h2 id="tips">개선 팁</h2>
+<ul>
+<li><b>프로토콜</b> — OpenVPN보다 WireGuard 계열이 빠르고 지연이 낮습니다.</li>
+<li><b>서버 위치</b> — 국내 또는 가장 가까운 서버를 고릅니다. 해외 VPN이 필요 없다면 국내 서버로.</li>
+<li><b>분할 터널링</b> — 업무용 트래픽만 VPN으로 보내고 영상·다운로드는 직접 연결합니다.</li>
+<li><b>유선·5GHz</b> — VPN을 켜면 지터에 더 민감해집니다.</li>
+<li><b>장비 분리</b> — 공유기 VPN 기능 대신 PC 클라이언트를 쓰면 CPU 병목을 피할 수 있습니다.</li>
+<li><b>회사 VPN이라면</b> — 설정을 임의로 바꾸지 말고 측정값과 시간대를 IT 담당자에게 전달하세요.</li>
+</ul>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>Q. VPN 켜면 속도가 반토막 나는데 정상인가요?</h3>
+<p>10~30% 감소는 흔하지만 절반 이하로 떨어지면 서버·프로토콜·공유기 병목을 의심할 수 있습니다.</p>
+<h3>Q. 재택 화상회의만 끊깁니다.</h3>
+<p>VPN을 거치며 지터가 커진 경우가 많습니다. VPN 켠 상태의 지터를 측정하고 분할 터널링이나 서버 변경을 시도해 보세요.</p>
+<h3>Q. 공유기 VPN과 PC VPN 중 뭐가 나은가요?</h3>
+<p>보통 PC VPN이 CPU가 더 좋아 빠릅니다. 공유기 VPN은 모든 기기에 적용된다는 장점이 있습니다.</p>
+<div class="cta-row"><a class="cta" href="/">내 인터넷 속도 지금 측정하기 →</a></div>
+</article>
+<aside class="rel" aria-label="관련 글">
+<h2>관련 글</h2>
+<ul>
+<li><a href="video-call-upload-jitter.html">화상회의(Zoom·Meet) 끊길 때 업로드·지터 확인법<span>화상회의 끊김 — 업로드·지터 확인 · 약 2분</span></a></li>
+<li><a href="dns-server-guide.html">DNS 서버 변경(1.1.1.1 · 8.8.8.8) 장단점과 설정법<span>DNS 서버 변경 장단점과 설정법 · 약 3분</span></a></li>
+<li><a href="cloudflare-vs-domestic-speedtest.html">해외망 측정 vs 국내 측정 속도가 다른 이유<span>해외망 측정 vs 국내 측정 차이 · 약 3분</span></a></li>
+</ul>
+</aside>
+</main>
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="바닥글 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+<a href="../about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+</body>
+</html>

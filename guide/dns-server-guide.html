@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DNS 서버 변경(1.1.1.1 · 8.8.8.8) 장단점과 설정법 — QuickTestNo1</title>
+<meta name="description" content="Cloudflare 1.1.1.1, Google 8.8.8.8, 국내 통신사 DNS의 장단점과 공유기·Windows·macOS·스마트폰에서 DNS를 바꾸는 방법을 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quicktestno1.github.io/guide/dns-server-guide.html">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="DNS 서버 변경(1.1.1.1 · 8.8.8.8) 장단점과 설정법">
+<meta property="og:description" content="Cloudflare 1.1.1.1, Google 8.8.8.8, 국내 통신사 DNS의 장단점과 공유기·Windows·macOS·스마트폰에서 DNS를 바꾸는 방법을 정리했습니다.">
+<meta property="og:url" content="https://quicktestno1.github.io/guide/dns-server-guide.html">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "DNS 서버 변경(1.1.1.1 · 8.8.8.8) 장단점과 설정법", "description": "Cloudflare 1.1.1.1, Google 8.8.8.8, 국내 통신사 DNS의 장단점과 공유기·Windows·macOS·스마트폰에서 DNS를 바꾸는 방법을 정리했습니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://quicktestno1.github.io/guide/dns-server-guide.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://quicktestno1.github.io/guide/dns-server-guide.html"}, "author": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}, "publisher": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://quicktestno1.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://quicktestno1.github.io/guide.html"}, {"@type": "ListItem", "position": 3, "name": "DNS 서버 변경 장단점과 설정법", "item": "https://quicktestno1.github.io/guide/dns-server-guide.html"}]}]}
+</script>
+<script>
+(function(){try{var t=localStorage.getItem('netdiag.theme.v1');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF; --r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:var(--accent-text)}
+.wrap{max-width:780px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 16px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-.02em;padding:6px 2px}
+.brand:hover{color:var(--accent-text)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:13px}
+.topbar nav a{color:var(--quiet);text-decoration:none;padding:6px 9px;border-radius:9px;display:inline-flex;align-items:center;min-height:34px}
+.topbar nav a:hover{background:var(--fill);color:var(--text)}
+.topbar nav a[aria-current="page"]{color:var(--accent-text);background:var(--accent-soft);font-weight:700}
+.brand:focus-visible,.topbar nav a:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--quiet);margin:0 0 14px;font-size:14.5px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:28px 0 8px;padding-top:4px}
+h2:first-of-type{margin-top:16px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--quiet);font-weight:700;font-size:12.5px;background:var(--fill)}
+td b{font-weight:700}
+.note{font-size:12.5px;color:var(--quiet);line-height:1.6}
+.callout{background:var(--accent-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+.callout b{font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:6px}
+.cta-row{margin:16px 0 4px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--key);color:var(--on-key);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 15px;font-size:14px}
+.cta:hover{opacity:.9}
+bt, .fine{font-size:12px;color:var(--faint)}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+@media (max-width:480px){
+h1{font-size:21px}
+main.doc{padding:16px 14px 12px}
+body{font-size:14.5px}
+}
+.crumb{font-size:12px;color:var(--quiet);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.crumb a{color:var(--quiet);text-decoration:none}
+.crumb a:hover{color:var(--accent-text)}
+.art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;font-size:12px;color:var(--faint)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;font-weight:700;white-space:nowrap}
+.cat{margin-top:22px}
+.cat h2{font-size:17px;margin:0 0 2px}
+.cat-sub{margin:0 0 8px;font-size:12.5px;color:var(--quiet)}
+.gcards{display:grid;gap:8px}
+.gcard{display:block;padding:12px 13px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);border:1px solid transparent}
+.gcard:hover{border-color:var(--accent);background:var(--accent-soft)}
+.gcard-t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;line-height:1.4}
+.gcard-d{display:block;margin:4px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.rel{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.rel h2{font-size:15px;margin:0 0 8px;padding-top:0}
+.rel ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.rel a{display:block;padding:10px 12px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);font-size:13.5px;font-weight:600;line-height:1.4}
+.rel a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.rel a span{display:block;font-size:11.5px;color:var(--quiet);font-weight:500;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="../">QuickTestNo1</a>
+<nav aria-label="사이트 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html" aria-current="page">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+</nav>
+</header>
+<main class="doc">
+<nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span aria-hidden="true">›</span><a href="../guide.html">가이드</a><span aria-hidden="true">›</span><span>DNS 서버 변경 장단점과 설정법</span></nav>
+<article>
+<h1>DNS 서버 변경(1.1.1.1 · 8.8.8.8) 장단점과 설정법</h1>
+<div class="art-meta"><span class="badge">읽는 시간 약 3분</span><time datetime="2026-12-30">2026년 12월 30일</time></div>
+<p class="lead">사이트 주소를 IP 주소로 바꿔 주는 DNS 서버를 바꾸면 첫 접속이 빨라지거나 특정 사이트의 끊김이 나아질 수 있습니다. 다만 다운로드 속도 자체가 늘어나는 것은 아니라는 점부터 알아 두세요.</p>
+<h2 id="table">대표 DNS 서버</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>제공자</th><th>주소</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td><b>Cloudflare</b></td><td>1.1.1.1 · 1.0.0.1</td><td>응답이 빠르고 개인정보 보호 지향, 해외 CDN으로 붙을 수 있음</td></tr>
+<tr><td><b>Google</b></td><td>8.8.8.8 · 8.8.4.4</td><td>오래 쓰여 안정적, 전 세계</td></tr>
+<tr><td><b>KT</b></td><td>168.126.63.1 · .2</td><td>국내 최적화</td></tr>
+<tr><td><b>SK브로드밴드</b></td><td>210.220.163.82 등</td><td>국내 최적화</td></tr>
+<tr><td><b>LG유플러스</b></td><td>164.124.101.2 등</td><td>국내 최적화</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="pros">장단점</h2>
+<ul>
+<li><b>장점</b> — 응답이 빠른 공용 DNS는 사이트 첫 접속이 빨라 보이고, 통신사 DNS 장애 때 우회할 수 있습니다.</li>
+<li><b>단점</b> — 국내 ISP DNS는 국내 CDN 서버로 연결을 유도해 국내 서비스가 빠른 경우가 많습니다. 해외 DNS로 바꾸면 일부 사이트가 해외 CDN으로 붙어 오히려 느려질 수 있습니다.</li>
+<li><b>기대 효과</b> — 웹서핑 첫 로딩, 특정 사이트만 느릴 때. <b>기대하기 어려운 것</b> — 대용량 다운로드 속도, 게임 중 핑.</li>
+</ul>
+
+<h2 id="how">설정법</h2>
+<ul>
+<li><b>공유기에서 한 번에(권장)</b> — 공유기 관리자 페이지의 WAN·인터넷 설정에서 DNS를 입력하면 집 안 모든 기기에 적용됩니다.</li>
+<li><b>Windows 11</b> — 설정 → 네트워크 및 인터넷 → 어댑터 옵션 → IPv4 속성 → DNS 서버 수동 입력. 바꾼 뒤 명령 프롬프트에서 <code>ipconfig /flushdns</code>.</li>
+<li><b>macOS</b> — 시스템 설정 → 네트워크 → 세부사항 → DNS → DNS 서버 추가.</li>
+<li><b>iPhone</b> — Wi‑Fi 설정 → 내 Wi‑Fi 정보 → DNS 구성 → 수동. <b>Android</b> — Wi‑Fi 고급 설정 → DNS → 수동.</li>
+</ul>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>Q. DNS를 바꾸면 인터넷 속도가 빨라지나요?</h3>
+<p>다운로드 속도는 거의 그대로입니다. 도메인 조회 시간과 연결 경로가 달라져 사이트 첫 접속·전환이 체감상 빨라질 수 있습니다.</p>
+<h3>Q. 어느 DNS가 가장 좋나요?</h3>
+<p>집 회선에서 직접 비교해 보세요. 국내 사이트가 많으면 통신사 DNS가, 해외 서비스가 많으면 Cloudflare·Google이 유리할 수 있습니다.</p>
+<h3>Q. 바꾼 뒤 오히려 느려졌어요.</h3>
+<p>국내 CDN 경로가 바뀐 것입니다. 이전 DNS나 국내 DNS로 되돌려 보세요.</p>
+<div class="cta-row"><a class="cta" href="/">내 인터넷 속도 지금 측정하기 →</a></div>
+</article>
+<aside class="rel" aria-label="관련 글">
+<h2>관련 글</h2>
+<ul>
+<li><a href="cloudflare-vs-domestic-speedtest.html">해외망 측정 vs 국내 측정 속도가 다른 이유<span>해외망 측정 vs 국내 측정 차이 · 약 3분</span></a></li>
+<li><a href="slow-internet-checklist.html">인터넷이 갑자기 느려질 때 자가 점검 7단계<span>느려질 때 자가 점검 7단계 · 약 3분</span></a></li>
+<li><a href="4k-streaming-buffering.html">유튜브·넷플릭스 4K 버퍼링 해결 — 필요한 최소 속도<span>4K 버퍼링 최소 속도와 해결법 · 약 2분</span></a></li>
+</ul>
+</aside>
+</main>
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="바닥글 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+<a href="../about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+</body>
+</html>

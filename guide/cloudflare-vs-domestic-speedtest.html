@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>해외망 측정 vs 국내 측정 속도가 다른 이유 — QuickTestNo1</title>
+<meta name="description" content="국내 속도 측정 사이트와 QuickTestNo1(Cloudflare 기준) 수치가 다른 이유(서버 위치, 연결 방식, 기기 성능)와 올바르게 비교하는 방법을 설명합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://quicktestno1.github.io/guide/cloudflare-vs-domestic-speedtest.html">
+<meta property="og:site_name" content="QuickTestNo1">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="해외망 측정 vs 국내 측정 속도가 다른 이유">
+<meta property="og:description" content="국내 속도 측정 사이트와 QuickTestNo1(Cloudflare 기준) 수치가 다른 이유(서버 위치, 연결 방식, 기기 성능)와 올바르게 비교하는 방법을 설명합니다.">
+<meta property="og:url" content="https://quicktestno1.github.io/guide/cloudflare-vs-domestic-speedtest.html">
+<meta property="article:published_time" content="2026-12-30T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-30T09:00:00+09:00">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#5544C4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzU1NDRDNCcvPjxwYXRoIGQ9J00xNy42IDQuNSA4IDE3LjVoNS44TDEyLjYgMjcuNSAyMiAxNC42aC01Ljl6JyBmaWxsPScjZmZmZmZmJy8+PC9zdmc+">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "해외망 측정 vs 국내 측정 속도가 다른 이유", "description": "국내 속도 측정 사이트와 QuickTestNo1(Cloudflare 기준) 수치가 다른 이유(서버 위치, 연결 방식, 기기 성능)와 올바르게 비교하는 방법을 설명합니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://quicktestno1.github.io/guide/cloudflare-vs-domestic-speedtest.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://quicktestno1.github.io/guide/cloudflare-vs-domestic-speedtest.html"}, "author": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}, "publisher": {"@type": "Organization", "name": "QuickTestNo1", "url": "https://quicktestno1.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://quicktestno1.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://quicktestno1.github.io/guide.html"}, {"@type": "ListItem", "position": 3, "name": "해외망 측정 vs 국내 측정 차이", "item": "https://quicktestno1.github.io/guide/cloudflare-vs-domestic-speedtest.html"}]}]}
+</script>
+<script>
+(function(){try{var t=localStorage.getItem('netdiag.theme.v1');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<style>
+:root{
+--ground:#ECEFF4; --card:#FFFFFF; --fill:#F1F3F8; --fill-2:#E4E8F0;
+--text:#191D24; --quiet:#4F5969; --faint:#606A7A;
+--line:rgba(25,29,36,.10); --track:rgba(25,29,36,.09);
+--accent:#5544C4; --accent-text:#4534B0; --accent-soft:#EBE8FB;
+--good:#0A6B3D; --good-soft:#DDF3E7;
+--warn:#7A4B00; --warn-soft:#FCEBCB;
+--key:#191D24; --on-key:#FFFFFF; --r:18px; --r-sm:12px;
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--ground:#0B0D12; --card:#161920; --fill:#20242E; --fill-2:#2A2F3B;
+--text:#F2F4F8; --quiet:#B1B9C7; --faint:#8892A2;
+--line:rgba(255,255,255,.10); --track:rgba(255,255,255,.10);
+--accent:#A797FF; --accent-text:#BCB0FF; --accent-soft:rgba(140,120,255,.18);
+--good:#7BE3A8; --good-soft:rgba(70,214,140,.16);
+--warn:#F3C16C; --warn-soft:rgba(243,193,108,.16);
+--key:#F2F4F8; --on-key:#12151A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:"Pretendard",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:var(--accent-text)}
+.wrap{max-width:780px;margin:0 auto;padding:max(12px, env(safe-area-inset-top)) 14px 16px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:14px}
+.brand{font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-.02em;padding:6px 2px}
+.brand:hover{color:var(--accent-text)}
+.topbar nav{display:flex;flex-wrap:wrap;gap:2px 2px;font-size:13px}
+.topbar nav a{color:var(--quiet);text-decoration:none;padding:6px 9px;border-radius:9px;display:inline-flex;align-items:center;min-height:34px}
+.topbar nav a:hover{background:var(--fill);color:var(--text)}
+.topbar nav a[aria-current="page"]{color:var(--accent-text);background:var(--accent-soft);font-weight:700}
+.brand:focus-visible,.topbar nav a:focus-visible,.cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 16px}
+h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--quiet);margin:0 0 14px;font-size:14.5px}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;margin:28px 0 8px;padding-top:4px}
+h2:first-of-type{margin-top:16px}
+h3{font-size:15px;margin:16px 0 4px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 5px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;background:var(--fill);color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--quiet);font-weight:700;font-size:12.5px;background:var(--fill)}
+td b{font-weight:700}
+.note{font-size:12.5px;color:var(--quiet);line-height:1.6}
+.callout{background:var(--accent-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+.callout b{font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin:10px 0 12px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--fill);padding:1px 5px;border-radius:6px}
+.cta-row{margin:16px 0 4px}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--key);color:var(--on-key);font-weight:700;text-decoration:none;border-radius:12px;padding:10px 15px;font-size:14px}
+.cta:hover{opacity:.9}
+bt, .fine{font-size:12px;color:var(--faint)}
+.site-foot{margin:14px 2px 0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+.site-nav a{color:var(--quiet);text-decoration:none;padding:6px 7px;border-radius:8px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center}
+.site-nav a:hover{color:var(--accent-text);background:var(--fill)}
+.site-copy{margin:0;font-size:11px;color:var(--faint)}
+@media (max-width:480px){
+h1{font-size:21px}
+main.doc{padding:16px 14px 12px}
+body{font-size:14.5px}
+}
+.crumb{font-size:12px;color:var(--quiet);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.crumb a{color:var(--quiet);text-decoration:none}
+.crumb a:hover{color:var(--accent-text)}
+.art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;font-size:12px;color:var(--faint)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;font-weight:700;white-space:nowrap}
+.cat{margin-top:22px}
+.cat h2{font-size:17px;margin:0 0 2px}
+.cat-sub{margin:0 0 8px;font-size:12.5px;color:var(--quiet)}
+.gcards{display:grid;gap:8px}
+.gcard{display:block;padding:12px 13px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);border:1px solid transparent}
+.gcard:hover{border-color:var(--accent);background:var(--accent-soft)}
+.gcard-t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14.5px;font-weight:700;line-height:1.4}
+.gcard-d{display:block;margin:4px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.rel{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.rel h2{font-size:15px;margin:0 0 8px;padding-top:0}
+.rel ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.rel a{display:block;padding:10px 12px;border-radius:var(--r-sm);background:var(--fill);text-decoration:none;color:var(--text);font-size:13.5px;font-weight:600;line-height:1.4}
+.rel a:hover{background:var(--accent-soft);color:var(--accent-text)}
+.rel a span{display:block;font-size:11.5px;color:var(--quiet);font-weight:500;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="../">QuickTestNo1</a>
+<nav aria-label="사이트 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html" aria-current="page">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+</nav>
+</header>
+<main class="doc">
+<nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><span aria-hidden="true">›</span><a href="../guide.html">가이드</a><span aria-hidden="true">›</span><span>해외망 측정 vs 국내 측정 차이</span></nav>
+<article>
+<h1>해외망 측정 vs 국내 측정 속도가 다른 이유</h1>
+<div class="art-meta"><span class="badge">읽는 시간 약 3분</span><time datetime="2026-12-30">2026년 12월 30일</time></div>
+<p class="lead">같은 회선인데 국내 속도 측정 사이트는 500Mbps, QuickTestNo1(Cloudflare 기준)은 300Mbps처럼 다르게 나올 수 있습니다. 어느 쪽이 맞고 왜 다른지 정리했습니다.</p>
+<h2 id="why">왜 숫자가 다른가</h2>
+<ol>
+<li><b>측정 서버의 위치</b> — 국내 측정 사이트는 보통 국내 ISP 데이터센터 서버와 통신합니다. Cloudflare도 국내 거점(서울)이 있지만 통신사 라우팅(피어링)에 따라 도쿄·홍콩·싱가포르 등 가까운 해외 거점으로 연결될 수 있습니다.</li>
+<li><b>측정 방식</b> — 브라우저 기반 측정은 단일·소수 TCP 연결로 재고, 네이티브 앱은 여러 연결을 동시에 써서 수치가 더 높게 나오기 쉽습니다.</li>
+<li><b>기기·브라우저 성능</b> — JS 처리, CPU, 배터리 절전 모드에 따라 측정 상한이 달라집니다.</li>
+<li><b>Wi‑Fi 변동과 시간대</b> — 무선 구간과 피크 시간대 혼잡은 어느 도구든 결과를 흔듭니다.</li>
+</ol>
+
+<h2 id="how">올바르게 비교하는 법</h2>
+<ul>
+<li>두 도구 모두 <b>유선·같은 시간대</b>에 3회씩 측정해 중간값을 비교합니다.</li>
+<li>국내 사이트가 높고 QuickTestNo1이 낮게 나온다면, <b>국내 구간은 정상이고 해외 경로가 병목</b>일 수 있습니다.</li>
+<li>반대로 둘 다 낮으면 Wi‑Fi·공유기·회선 문제를 먼저 점검하세요.</li>
+<li>해외 게임·해외 서비스·VPN 체감이 중요하면 해외 경로 측정값이 더 참고가 됩니다.</li>
+</ul>
+
+<h2 id="table">도구별 성격</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>기준</th><th>국내 측정 사이트</th><th>QuickTestNo1(Cloudflare)</th></tr></thead>
+<tbody>
+<tr><td>서버</td><td>국내 ISP·국내 데이터센터</td><td>Cloudflare Anycast(국내 또는 가까운 해외 거점)</td></tr>
+<tr><td>강점</td><td>국내 서비스 체감</td><td>해외 경로·글로벌 서비스 체감, 원인 진단</td></tr>
+<tr><td>허점</td><td>해외 경로·버퍼블로트는 약함</td><td>해외 거점으로 붙으면 낮게 나올 수 있음</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>Q. 여기서 낮게 나오면 회선에 문제가 있나요?</h3>
+<p>꼭 그렇지는 않습니다. 국내 서비스가 빠르면 국내 구간은 정상일 수 있습니다. 유선 속도가 요금제의 90% 이상 나오는지 먼저 확인하세요.</p>
+<h3>Q. 어느 수치를 믿어야 하나요?</h3>
+<p>두 결과를 함께 보세요. 유선에서 국내 도구가 정상이라면 회선 자체는 정상이고, 해외 경로는 게임·해외 서비스 체감의 참고치로 쓰면 됩니다.</p>
+<h3>Q. 해외 서비스가 느린데 개선할 수 있나요?</h3>
+<p>유선·5GHz 전환, DNS 변경, 시간대 회피로 일부 나아질 수 있지만 통신사의 해외 피어링 품질은 이용자가 바꾸기 어려운 영역입니다.</p>
+<div class="cta-row"><a class="cta" href="/">내 인터넷 속도 지금 측정하기 →</a></div>
+</article>
+<aside class="rel" aria-label="관련 글">
+<h2>관련 글</h2>
+<ul>
+<li><a href="plan-speed-standards.html">100M·500M·1G 요금제별 정상 속도 기준 — 실측 몇 %가 정상일까?<span>요금제별 정상 속도 기준 · 약 3분</span></a></li>
+<li><a href="dns-server-guide.html">DNS 서버 변경(1.1.1.1 · 8.8.8.8) 장단점과 설정법<span>DNS 서버 변경 장단점과 설정법 · 약 3분</span></a></li>
+<li><a href="isp-troubleshooting-kr.html">KT·SKB·LGU+ 기가 인터넷 속도 안 나올 때 AS 전 확인법<span>통신사별 AS 전 확인법 · 약 2분</span></a></li>
+</ul>
+</aside>
+</main>
+<footer class="site-foot" aria-label="사이트 정보">
+<nav class="site-nav" aria-label="바닥글 메뉴">
+<a href="../">측정</a>
+<a href="../guide.html">가이드</a>
+<a href="../about.html">소개</a>
+<a href="../privacy.html">개인정보처리방침</a>
+<a href="../about.html#contact">문의</a>
+</nav>
+<p class="site-copy">© 2026 QuickTestNo1 · 무료 인터넷 속도 측정 &amp; 원인 진단</p>
+</footer>
+</div>
+</body>
+</html>
